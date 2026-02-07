@@ -1,0 +1,236 @@
+{
+  "municipalidad": {
+    "nombre": "Municipalidad de Quetzaltenango",
+    "nombreCorto": "Muni Xela",
+    "alcalde": {
+      "nombre": "Ing. Juan Carlos López",
+      "mensaje": "Bienvenidos al nuevo portal digital de la Municipalidad de Quetzaltenango. Estamos comprometidos con la transparencia, la eficiencia y el servicio de calidad para todos nuestros vecinos. Esta plataforma representa un paso importante hacia la modernización de nuestros servicios."
+    },
+    "contacto": {
+      "telefono": "+502 7761-2345",
+      "whatsapp": "+50277612345",
+      "email": "info@munixela.gob.gt",
+      "direccion": "4a. Calle 13-62, Zona 1, Quetzaltenango",
+      "horario": "Lunes a Viernes: 8:00 AM - 5:00 PM"
+    },
+    "redes": {
+      "facebook": "https://facebook.com/munixela",
+      "instagram": "https://instagram.com/munixela",
+      "youtube": "https://youtube.com/@munixela",
+      "twitter": "https://twitter.com/munixela"
+    }
+  },
+  "noticias": [
+    {
+      "id": 1,
+      "titulo": "Inauguración de nueva plataforma digital ciudadana",
+      "fecha": "2026-01-28",
+      "categoria": "Tecnología",
+      "resumen": "La Municipalidad de Quetzaltenango da un paso hacia la modernización con el lanzamiento de su nueva plataforma de atención digital.",
+      "imagen": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800"
+    },
+    {
+      "id": 2,
+      "titulo": "Jornada de limpieza en el Parque Central",
+      "fecha": "2026-01-25",
+      "categoria": "Medio Ambiente",
+      "resumen": "Más de 200 vecinos participaron en la jornada de limpieza y reforestación del Parque Central de Quetzaltenango.",
+      "imagen": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800"
+    },
+    {
+      "id": 3,
+      "titulo": "Nuevos horarios de atención al público",
+      "fecha": "2026-01-20",
+      "categoria": "Anuncios",
+      "resumen": "A partir del 1 de febrero, la atención presencial se extenderá hasta las 6:00 PM para mayor comodidad de los vecinos.",
+      "imagen": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800"
+    }
+  ],
+  "tramites": [
+    {
+      "id": 1,
+      "nombre": "Licencia de Construcción",
+      "categoria": "Construcción",
+      "descripcion": "Permiso municipal para construcción, remodelación o ampliación de inmuebles.",
+      "requisitos": [
+        "Fotocopia de DPI del propietario",
+        "Escritura del inmueble o contrato de arrendamiento",
+        "Planos arquitectónicos firmados por profesional colegiado",
+        "Cálculo estructural (para construcciones nuevas)",
+        "Constancia de pago IUSI actualizado"
+      ],
+      "costo": "Variable según metros cuadrados",
+      "tiempo": "15 días hábiles",
+      "dependencia": "Dirección de Planificación Municipal"
+    },
+    {
+      "id": 2,
+      "nombre": "Licencia de Operación de Negocio",
+      "categoria": "Comercio",
+      "descripcion": "Autorización municipal para operar establecimientos comerciales o de servicios.",
+      "requisitos": [
+        "Fotocopia de DPI del propietario",
+        "RTU (Registro Tributario Unificado)",
+        "Patente de comercio",
+        "Certificado de salud (si aplica)",
+        "Constancia de bomberos",
+        "Plano de ubicación del local"
+      ],
+      "costo": "Q350 - Q1,500 según tipo de negocio",
+      "tiempo": "10 días hábiles",
+      "dependencia": "Dirección de Licencias y Regulaciones"
+    },
+    {
+      "id": 3,
+      "nombre": "Solvencia Municipal",
+      "categoria": "Certificaciones",
+      "descripcion": "Constancia de no tener deudas pendientes con la municipalidad.",
+      "requisitos": [
+        "Fotocopia de DPI",
+        "Último recibo de pago IUSI (si aplica)",
+        "Boleto de ornato del año en curso"
+      ],
+      "costo": "Q25",
+      "tiempo": "24 horas",
+      "dependencia": "Tesorería Municipal"
+    },
+    {
+      "id": 4,
+      "nombre": "Constancia de Residencia",
+      "categoria": "Certificaciones",
+      "descripcion": "Documento que certifica el domicilio del solicitante en el municipio.",
+      "requisitos": [
+        "Fotocopia de DPI",
+        "Recibo de servicio público (luz o agua) reciente",
+        "Dos testigos con DPI"
+      ],
+      "costo": "Q25",
+      "tiempo": "Mismo día",
+      "dependencia": "Secretaría Municipal"
+    },
+    {
+      "id": 5,
+      "nombre": "Permiso de Rótulo Publicitario",
+      "categoria": "Publicidad",
+      "descripcion": "Autorización para colocación de vallas, rótulos o publicidad exterior.",
+      "requisitos": [
+        "Solicitud en formato municipal",
+        "Fotocopia de DPI del propietario",
+        "Diseño del rótulo con medidas",
+        "Fotografía del lugar donde se colocará",
+        "Autorización del propietario del inmueble"
+      ],
+      "costo": "Según dimensiones del rótulo",
+      "tiempo": "7 días hábiles",
+      "dependencia": "Dirección de Planificación"
+    }
+  ],
+  "dependencias": [
+    {
+      "id": 1,
+      "nombre": "Despacho Municipal",
+      "responsable": "Ing. Juan Carlos López",
+      "cargo": "Alcalde Municipal",
+      "telefono": "7761-2345 ext. 101",
+      "email": "alcalde@munixela.gob.gt",
+      "horario": "Lunes a Viernes 8:00 - 17:00"
+    },
+    {
+      "id": 2,
+      "nombre": "Tesorería Municipal",
+      "responsable": "Lic. María Fernanda Morales",
+      "cargo": "Tesorera",
+      "telefono": "7761-2345 ext. 201",
+      "email": "tesoreria@munixela.gob.gt",
+      "horario": "Lunes a Viernes 8:00 - 17:00"
+    },
+    {
+      "id": 3,
+      "nombre": "Dirección de Planificación",
+      "responsable": "Arq. Roberto García",
+      "cargo": "Director",
+      "telefono": "7761-2345 ext. 301",
+      "email": "planificacion@munixela.gob.gt",
+      "horario": "Lunes a Viernes 8:00 - 17:00"
+    },
+    {
+      "id": 4,
+      "nombre": "Oficina Municipal de Agua",
+      "responsable": "Ing. Patricia Hernández",
+      "cargo": "Jefa de Agua",
+      "telefono": "7761-2345 ext. 401",
+      "email": "agua@munixela.gob.gt",
+      "horario": "Lunes a Viernes 8:00 - 17:00"
+    },
+    {
+      "id": 5,
+      "nombre": "Policía Municipal de Tránsito",
+      "responsable": "Cmdte. Luis Méndez",
+      "cargo": "Comandante PMT",
+      "telefono": "7761-2345 ext. 501",
+      "email": "pmt@munixela.gob.gt",
+      "horario": "24 horas"
+    }
+  ],
+  "transparencia": {
+    "presupuesto": [
+      {
+        "año": 2026,
+        "total": "Q285,500,000",
+        "ejecutado": "Q45,200,000",
+        "porcentaje": 15.8,
+        "documento": "#"
+      },
+      {
+        "año": 2025,
+        "total": "Q268,300,000",
+        "ejecutado": "Q268,300,000",
+        "porcentaje": 100,
+        "documento": "#"
+      }
+    ],
+    "compras": [
+      {
+        "id": 1,
+        "fecha": "2026-01-15",
+        "descripcion": "Adquisición de equipo de cómputo",
+        "monto": "Q125,000",
+        "proveedor": "TechSupply GT",
+        "estado": "Completado"
+      },
+      {
+        "id": 2,
+        "fecha": "2026-01-10",
+        "descripcion": "Mantenimiento de calles zona 1",
+        "monto": "Q850,000",
+        "proveedor": "Constructora Los Altos",
+        "estado": "En proceso"
+      }
+    ]
+  },
+  "servicios": {
+    "ubicaciones": [
+      {
+        "nombre": "Edificio Municipal",
+        "tipo": "Oficina",
+        "direccion": "4a. Calle 13-62, Zona 1",
+        "lat": 14.8344,
+        "lng": -91.5189
+      },
+      {
+        "nombre": "Mercado La Democracia",
+        "tipo": "Mercado",
+        "direccion": "Zona 3, Quetzaltenango",
+        "lat": 14.8389,
+        "lng": -91.5156
+      },
+      {
+        "nombre": "Parque Central",
+        "tipo": "Parque",
+        "direccion": "Zona 1, frente a la Catedral",
+        "lat": 14.8361,
+        "lng": -91.5194
+      }
+    ]
+  }
+}

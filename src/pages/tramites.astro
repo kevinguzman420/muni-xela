@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import mockData from '../data/mockData.json';
+const { tramites } = mockData;
+---
+
+<BaseLayout title="Trámites - Municipalidad de Quetzaltenango">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .content-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .search-box {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 600px;
+      padding: 16px 20px;
+      font-size: 16px;
+      border: 2px solid var(--gray-300);
+      border-radius: 50px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-primary);
+    }
+
+    .tramites-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .tramite-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s;
+    }
+
+    .tramite-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-color: var(--blue-primary);
+    }
+
+    .tramite-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .tramite-card h3 {
+      font-size: 22px;
+      color: var(--blue-primary);
+      margin-bottom: 8px;
+    }
+
+    .categoria-badge {
+      background: var(--gold-light);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tramite-card p {
+      color: var(--gray-700);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .tramite-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--gray-50);
+      border-radius: 8px;
+    }
+
+    .detail-item {
+      font-size: 14px;
+    }
+
+    .detail-item strong {
+      display: block;
+      color: var(--blue-primary);
+      margin-bottom: 4px;
+    }
+
+    .requisitos {
+      margin-bottom: 20px;
+    }
+
+    .requisitos h4 {
+      font-size: 16px;
+      color: var(--gray-900);
+      margin-bottom: 12px;
+    }
+
+    .requisitos ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .requisitos li {
+      padding: 8px 0 8px 24px;
+      position: relative;
+      font-size: 14px;
+      color: var(--gray-700);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .requisitos li:last-child {
+      border-bottom: none;
+    }
+
+    .requisitos li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .btn-iniciar {
+      background: var(--blue-primary);
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-iniciar:hover {
+      background: var(--blue-dark);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-600);
+    }
+
+    @media (max-width: 768px) {
+      .tramite-header {
+        flex-direction: column;
+      }
+
+      .tramite-details {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="page-header">
+    <h1>Catálogo de Trámites Municipales</h1>
+    <p>Encuentra todos los requisitos y costos para realizar tus trámites</p>
+  </div>
+
+  <div class="content-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        class="search-input" 
+        id="searchInput"
+        placeholder="🔍 Buscar trámite por nombre o categoría..."
+      />
+    </div>
+
+    <div class="tramites-grid" id="tramitesGrid">
+      {tramites.map(tramite => (
+        <div class="tramite-card" data-categoria={tramite.categoria.toLowerCase()} data-nombre={tramite.nombre.toLowerCase()}>
+          <div class="tramite-header">
+            <div>
+              <h3>{tramite.nombre}</h3>
+              <span class="categoria-badge">{tramite.categoria}</span>
+            </div>
+          </div>
+          
+          <p>{tramite.descripcion}</p>
+
+          <div class="tramite-details">
+            <div class="detail-item">
+              <strong>💰 Costo</strong>
+              {tramite.costo}
+            </div>
+            <div class="detail-item">
+              <strong>⏱️ Tiempo</strong>
+              {tramite.tiempo}
+            </div>
+            <div class="detail-item">
+              <strong>🏢 Dependencia</strong>
+              {tramite.dependencia}
+            </div>
+          </div>
+
+          <div class="requisitos">
+            <h4>📋 Requisitos:</h4>
+            <ul>
+              {tramite.requisitos.map(req => (
+                <li>{req}</li>
+              ))}
+            </ul>
+          </div>
+
+          <button class="btn-iniciar" onclick="iniciarTramite('{tramite.nombre}')">
+            Iniciar Trámite
+          </button>
+        </div>
+      ))}
+    </div>
+
+    <div class="no-results" id="noResults" style="display: none;">
+      <h3>No se encontraron trámites</h3>
+      <p>Intenta con otros términos de búsqueda</p>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const tramitesGrid = document.getElementById('tramitesGrid');
+    const noResults = document.getElementById('noResults');
+    const tramiteCards = document.querySelectorAll('.tramite-card');
+
+    searchInput.addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+      let visibleCount = 0;
+
+      tramiteCards.forEach(card => {
+        const nombre = card.dataset.nombre;
+        const categoria = card.dataset.categoria;
+        
+        if (nombre.includes(searchTerm) || categoria.includes(searchTerm)) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.style.display = 'block';
+      } else {
+        noResults.style.display = 'none';
+      }
+    });
+
+    function iniciarTramite(nombre) {
+      alert(`🚧 Funcionalidad en desarrollo\n\nEl trámite "${nombre}" estará disponible próximamente en nuestra plataforma digital.\n\nPor ahora, puedes:\n• Acudir presencialmente a la oficina correspondiente\n• Llamar al 7761-2345 para más información\n• Contactarnos vía WhatsApp`);
+    }
+
+    window.iniciarTramite = iniciarTramite;
+  </script>
+</BaseLayout>

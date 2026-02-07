@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import mockData from '../data/mockData.json';
+const { transparencia } = mockData;
+---
+
+<BaseLayout title="Transparencia - Municipalidad de Quetzaltenango">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+    }
+
+    .content-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: var(--blue-primary);
+      margin-bottom: 30px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 60px;
+    }
+
+    thead {
+      background: var(--blue-primary);
+      color: white;
+    }
+
+    th {
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--gray-50);
+    }
+
+    .download-btn {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .download-btn:hover {
+      background: #047857;
+    }
+
+    .estado-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .estado-completado {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .estado-proceso {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 24px;
+      background: var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      transition: width 0.5s;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+
+  <div class="page-header">
+    <h1>Portal de Transparencia</h1>
+    <p>Acceso a información pública municipal</p>
+  </div>
+
+  <div class="content-section">
+    <!-- Presupuesto -->
+    <h2 class="section-title">📊 Presupuesto Municipal</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Año</th>
+          <th>Presupuesto Total</th>
+          <th>Ejecutado</th>
+          <th>% Ejecución</th>
+          <th>Documento</th>
+        </tr>
+      </thead>
+      <tbody>
+        {transparencia.presupuesto.map(item => (
+          <tr>
+            <td>{item.año}</td>
+            <td>{item.total}</td>
+            <td>{item.ejecutado}</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style={`width: ${item.porcentaje}%`}>
+                  {item.porcentaje}%
+                </div>
+              </div>
+            </td>
+            <td>
+              <button class="download-btn" onclick="alert('🚧 Documento disponible próximamente')">
+                📄 Descargar
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <!-- Compras -->
+    <h2 class="section-title">🛒 Compras y Contrataciones</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Descripción</th>
+          <th>Proveedor</th>
+          <th>Monto</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {transparencia.compras.map(compra => (
+          <tr>
+            <td>{new Date(compra.fecha).toLocaleDateString('es-GT')}</td>
+            <td>{compra.descripcion}</td>
+            <td>{compra.proveedor}</td>
+            <td>{compra.monto}</td>
+            <td>
+              <span class={`estado-badge ${compra.estado === 'Completado' ? 'estado-completado' : 'estado-proceso'}`}>
+                {compra.estado}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <!-- Documentos Adicionales -->
+    <h2 class="section-title">📑 Documentos de Transparencia</h2>
+    <div style="background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200);">
+          <strong>Memoria de Labores 2025</strong>
+          <button class="download-btn" style="float: right;" onclick="alert('🚧 Documento disponible próximamente')">📄 Descargar PDF</button>
+        </li>
+        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200);">
+          <strong>Organigrama Institucional</strong>
+          <button class="download-btn" style="float: right;" onclick="alert('🚧 Documento disponible próximamente')">📄 Descargar PDF</button>
+        </li>
+        <li style="padding: 16px 0;">
+          <strong>Plan Operativo Anual (POA) 2026</strong>
+          <button class="download-btn" style="float: right;" onclick="alert('🚧 Documento disponible próximamente')">📄 Descargar PDF</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

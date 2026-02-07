@@ -1,0 +1,19 @@
+{
+  "name": "muni-xela-demo",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.0.0"
+  },
+  "description": "Demo de Plataforma Digital para Municipalidad de Quetzaltenango",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/muni-xela-demo.git"
+  }
+}
