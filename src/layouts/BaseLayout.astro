@@ -5,6 +5,8 @@ import mockData from "../data/mockData.json";
 const { municipalidad } = mockData;
 // assets
 import logo from "../assets/images/logo.webp";
+// components
+import AlertDialog from "../components/AlertDialog.astro";
 ---
 
 <!doctype html>
@@ -435,22 +437,24 @@ import logo from "../assets/images/logo.webp";
     <!-- Chatbot Float Button -->
     <button
       class="chatbot-float"
-      onclick="openChatbot()"
+      onclick="openAlertDialog('chatbot-dialog')"
       title="Asistente Virtual"
     >
       🤖
     </button>
 
+    <!-- Alert Dialogs -->
+    <AlertDialog
+      id="chatbot-dialog"
+      title="🤖 Chatbot en desarrollo"
+      description={`Esta funcionalidad estará disponible próximamente. Por ahora, puedes contactarnos vía WhatsApp usando el botón verde o llamando al ${municipalidad.contacto.telefono}.`}
+      cancelText="Cerrar"
+    />
+
     <script>
       function toggleMenu() {
         const nav = document.getElementById("mainNav");
         nav?.classList.toggle("active");
-      }
-
-      function openChatbot() {
-        alert(
-          "🤖 Chatbot en desarrollo\n\nEsta funcionalidad estará disponible próximamente. Por ahora, puedes contactarnos vía WhatsApp usando el botón verde o llamando al {municipalidad.contacto.telefono}.",
-        );
       }
 
       // Set active nav link

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AlertDialog from '../components/AlertDialog.astro';
 import mockData from '../data/mockData.json';
 const { noticias } = mockData;
 ---
@@ -115,7 +116,7 @@ const { noticias } = mockData;
             <h3>{noticia.titulo}</h3>
             <p class="news-date">{new Date(noticia.fecha).toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
             <p>{noticia.resumen}</p>
-            <a href="#" class="read-more" onclick="alert('🚧 Artículo completo disponible próximamente'); return false;">
+            <a href="#" class="read-more" onclick="openAlertDialog('articulo-dialog'); return false;">
               Leer más →
             </a>
           </div>
@@ -123,4 +124,11 @@ const { noticias } = mockData;
       ))}
     </div>
   </div>
+
+  <AlertDialog
+    id="articulo-dialog"
+    title="🚧 Artículo completo disponible próximamente"
+    description="Esta funcionalidad estará disponible próximamente. Estamos trabajando para ofrecerte el contenido completo de nuestras noticias."
+    cancelText="Cerrar"
+  />
 </BaseLayout>

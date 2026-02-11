@@ -1,13 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import mockData from '../data/mockData.json';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import mockData from "../data/mockData.json";
 const { municipalidad, noticias } = mockData;
 ---
 
 <BaseLayout title="Inicio - Municipalidad de Quetzaltenango">
   <style>
     .hero {
-      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%);
+      background: linear-gradient(
+        135deg,
+        var(--blue-dark) 0%,
+        var(--blue-primary) 100%
+      );
       color: white;
       padding: 80px 20px;
       text-align: center;
@@ -82,7 +86,8 @@ const { municipalidad, noticias } = mockData;
     }
 
     .alcalde-message {
-      background: var(--gray-50);
+      /* background: var(--gray-50); */
+      background: #f4f3f5;
       padding: 60px 20px;
     }
 
@@ -150,12 +155,12 @@ const { municipalidad, noticias } = mockData;
       background: white;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       transition: all 0.3s;
     }
 
     .news-card:hover {
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
       transform: translateY(-4px);
     }
 
@@ -222,7 +227,10 @@ const { municipalidad, noticias } = mockData;
   <section class="hero">
     <div class="container">
       <h1>Bienvenido a la Plataforma Digital</h1>
-      <p>Tu municipalidad más cerca que nunca. Realiza trámites, consulta información y mantente informado desde cualquier lugar.</p>
+      <p>
+        Tu municipalidad más cerca que nunca. Realiza trámites, consulta
+        información y mantente informado desde cualquier lugar.
+      </p>
     </div>
   </section>
 
@@ -256,7 +264,16 @@ const { municipalidad, noticias } = mockData;
   <!-- Alcalde Message -->
   <section class="alcalde-message">
     <div class="alcalde-content">
-      <div class="alcalde-photo">👨‍💼</div>
+      <div class="alcalde-photo">
+        <img
+          src="
+        https://www.regionmas.com/uploads/blog/1687821456.jpg
+        "
+          width="300"
+          height="300"
+          alt="Alcalde Municipal"
+        />
+      </div>
       <div class="alcalde-text">
         <h2>{municipalidad.alcalde.nombre}</h2>
         <p class="cargo">Alcalde Municipal</p>
@@ -269,17 +286,25 @@ const { municipalidad, noticias } = mockData;
   <section class="news-section">
     <h2>Últimas Noticias</h2>
     <div class="news-grid">
-      {noticias.map(noticia => (
-        <div class="news-card">
-          <img src={noticia.imagen} alt={noticia.titulo} class="news-image" />
-          <div class="news-content">
-            <span class="news-category">{noticia.categoria}</span>
-            <h3>{noticia.titulo}</h3>
-            <p class="news-date">{new Date(noticia.fecha).toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-            <p>{noticia.resumen}</p>
+      {
+        noticias.map((noticia) => (
+          <div class="news-card">
+            <img src={noticia.imagen} alt={noticia.titulo} class="news-image" />
+            <div class="news-content">
+              <span class="news-category">{noticia.categoria}</span>
+              <h3>{noticia.titulo}</h3>
+              <p class="news-date">
+                {new Date(noticia.fecha).toLocaleDateString("es-GT", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
+              <p>{noticia.resumen}</p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
