@@ -84,22 +84,39 @@ const { municipalidad, servicios } = mockData;
       margin-bottom: 20px;
     }
 
-    .map-placeholder {
+    #map {
       width: 100%;
       height: 450px;
-      background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
       border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--gray-600);
-      font-size: 16px;
+      background: var(--gray-100);
     }
 
-    .map-placeholder .icon {
-      font-size: 64px;
-      margin-bottom: 16px;
+    /* Leaflet genera sus propios controles; solo ajustamos el popup a la paleta institucional */
+    :global(.leaflet-popup-content-wrapper) {
+      border-radius: 8px;
+    }
+
+    :global(.map-popup h4) {
+      color: var(--blue-primary);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    :global(.map-popup p) {
+      font-size: 13px;
+      color: var(--gray-700);
+      margin-bottom: 8px;
+    }
+
+    :global(.map-popup a) {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue-primary);
+      text-decoration: none;
+    }
+
+    :global(.map-popup a:hover) {
+      text-decoration: underline;
     }
 
     .locations-list {
@@ -114,6 +131,20 @@ const { municipalidad, servicios } = mockData;
       background: var(--gray-50);
       border-radius: 8px;
       border-left: 4px solid var(--blue-primary);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .location-item:hover {
+      background: var(--gray-100);
+    }
+
+    .location-item.active {
+      background: #eef3fc;
+      border-left-color: var(--gold, #d97706);
     }
 
     .location-item h4 {
@@ -192,24 +223,75 @@ const { municipalidad, servicios } = mockData;
 
     <div class="map-container">
       <h2>📍 Ubicaciones Municipales</h2>
-      
-      <div class="map-placeholder">
-        <div class="icon">🗺️</div>
-        <p><strong>Mapa interactivo próximamente</strong></p>
-        <p style="margin-top: 8px; font-size: 14px;">
-          Integración con Google Maps en la versión final
-        </p>
-      </div>
 
-      <div class="locations-list">
-        {servicios.ubicaciones.map(loc => (
-          <div class="location-item">
+      <div id="map" role="application" aria-label="Mapa de ubicaciones municipales"></div>
+
+      <div class="locations-list" id="locationsList">
+        {servicios.ubicaciones.map((loc, i) => (
+          <button
+            type="button"
+            class="location-item"
+            data-lat={loc.lat}
+            data-lng={loc.lng}
+            data-index={i}
+          >
             <h4>{loc.nombre}</h4>
             <p><strong>{loc.tipo}</strong></p>
             <p>{loc.direccion}</p>
-          </div>
+          </button>
         ))}
       </div>
     </div>
   </div>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script is:inline define:vars={{ ubicaciones: servicios.ubicaciones }}>
+    document.addEventListener("DOMContentLoaded", () => {
+      // @ts-ignore -- L viene del script de Leaflet cargado por CDN
+      const L = window.L;
+      if (!L || !ubicaciones?.length) return;
+
+      const map = L.map("map", { scrollWheelZoom: false }).setView(
+        [ubicaciones[0].lat, ubicaciones[0].lng],
+        15
+      );
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
+      }).addTo(map);
+
+      const markers = ubicaciones.map((loc) => {
+        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}`;
+        const popupHtml = `
+          <div class="map-popup">
+            <h4>${loc.nombre}</h4>
+            <p>${loc.tipo} · ${loc.direccion}</p>
+            <a href="${directionsUrl}" target="_blank" rel="noopener">Cómo llegar →</a>
+          </div>
+        `;
+        return L.marker([loc.lat, loc.lng]).addTo(map).bindPopup(popupHtml);
+      });
+
+      const bounds = L.latLngBounds(ubicaciones.map((loc) => [loc.lat, loc.lng]));
+      map.fitBounds(bounds, { padding: [40, 40] });
+
+      const listItems = document.querySelectorAll("#locationsList .location-item");
+      listItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const index = Number(item.getAttribute("data-index"));
+          const lat = Number(item.getAttribute("data-lat"));
+          const lng = Number(item.getAttribute("data-lng"));
+
+          map.flyTo([lat, lng], 17);
+          markers[index].openPopup();
+
+          listItems.forEach((el) => el.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+    });
+  </script>
 </BaseLayout>

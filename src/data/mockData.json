@@ -2,16 +2,21 @@
   "municipalidad": {
     "nombre": "Municipalidad de Quetzaltenango",
     "nombreCorto": "Muni Xela",
+    "lema": "Bajo la luz de la luna",
+    "lemaKiche": "Uxe' saqil ri ik'",
+    "poblacion": "180,000+ habitantes",
     "alcalde": {
-      "nombre": "Ing. Juan Carlos López",
+      "nombre": "Juan Fernando López",
+      "partido": "Partido Humanista",
       "mensaje": "Bienvenidos al nuevo portal digital de la Municipalidad de Quetzaltenango. Estamos comprometidos con la transparencia, la eficiencia y el servicio de calidad para todos nuestros vecinos. Esta plataforma representa un paso importante hacia la modernización de nuestros servicios."
     },
     "contacto": {
-      "telefono": "+502 7761-2345",
-      "whatsapp": "+50277612345",
-      "email": "info@munixela.gob.gt",
-      "direccion": "4a. Calle 13-62, Zona 1, Quetzaltenango",
-      "horario": "Lunes a Viernes: 8:00 AM - 5:00 PM"
+      "telefono": "7888-5200",
+      "whatsapp": "+50278885200",
+      "email": "comunicacion@munixela.gob.gt",
+      "direccion": "10 y 11 avenida, entre 4a. y 6a. calle, zona 1, Quezaltenango, Guatemala",
+      "codigoPostal": "09001",
+      "horario": "Lunes a Viernes: 8:00 AM - 12:00 PM y 2:00 PM - 5:00 PM"
     },
     "redes": {
       "facebook": "https://www.facebook.com/MunicipalidadXela",
@@ -27,7 +32,7 @@
       "fecha": "2026-01-28",
       "categoria": "Tecnología",
       "resumen": "La Municipalidad de Quetzaltenango da un paso hacia la modernización con el lanzamiento de su nueva plataforma de atención digital.",
-      "imagen": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800"
+      "imagen": "/images/new-app.png"
     },
     {
       "id": 2,
@@ -35,103 +40,123 @@
       "fecha": "2026-01-25",
       "categoria": "Medio Ambiente",
       "resumen": "Más de 200 vecinos participaron en la jornada de limpieza y reforestación del Parque Central de Quetzaltenango.",
-      "imagen": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800"
+      "imagen": "/images/parque-central-xela.webp"
     },
     {
       "id": 3,
-      "titulo": "Nuevos horarios de atención al público",
+      "titulo": "El deporte quetzalteco sigue dejando huella",
       "fecha": "2026-01-20",
-      "categoria": "Anuncios",
-      "resumen": "A partir del 1 de febrero, la atención presencial se extenderá hasta las 6:00 PM para mayor comodidad de los vecinos.",
-      "imagen": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800"
+      "categoria": "Deportes",
+      "resumen": "El alcalde Ing. Juan Fernando López Fuentes recibió a la delegación que representará a Guatemala en el Campeonato Panamericano de Kickboxing y el Campeonato Mundial de Cadetes de Kickboxing 2026.",
+      "imagen": "/images/alcalde.jpg"
     }
   ],
   "tramites": [
     {
       "id": 1,
+      "slug": "traspaso-bienes-inmuebles",
+      "nombre": "Traspaso de Bienes Inmuebles",
+      "categoria": "Catastro y Bienes Raíces",
+      "descripcion": "Trámite para formalizar el cambio de propietario de un inmueble ante la municipalidad, posterior a una compra-venta, donación o herencia.",
+      "requisitos": [
+        "Aviso notarial de traspaso",
+        "Fotocopia de DPI del nuevo propietario",
+        "Fotocopia de la escritura pública de traspaso",
+        "Solvencia municipal del inmueble",
+        "Orden de pago de Q50.00 cancelada en BANRURAL"
+      ],
+      "costo": "Q50.00 (orden de pago en BANRURAL)",
+      "tiempo": "8 días hábiles",
+      "dependencia": "Dirección de Catastro Municipal"
+    },
+    {
+      "id": 2,
+      "slug": "inscripcion-catastral",
+      "nombre": "Inscripción Catastral",
+      "categoria": "Catastro y Bienes Raíces",
+      "descripcion": "Registro de un inmueble en el catastro municipal para fines de identificación, control territorial y cobro correcto del IUSI.",
+      "requisitos": [
+        "Fotocopia de DPI del propietario",
+        "Fotocopia de escritura pública o documento que acredite propiedad o posesión",
+        "Plano o croquis del inmueble",
+        "Constancia de colindancias firmada por vecinos",
+        "Solvencia municipal"
+      ],
+      "costo": "Sin costo",
+      "tiempo": "15 días hábiles (incluye inspección de campo)",
+      "dependencia": "Dirección de Catastro Municipal"
+    },
+    {
+      "id": 3,
+      "slug": "iusi",
+      "nombre": "IUSI (Impuesto Único Sobre Inmuebles)",
+      "categoria": "Impuestos y Tesorería",
+      "descripcion": "Pago o actualización del Impuesto Único Sobre Inmuebles correspondiente a la propiedad registrada en el municipio.",
+      "requisitos": [
+        "Fotocopia de DPI del propietario",
+        "Número de registro catastral o cuenta IUSI",
+        "Último recibo de pago (para actualizaciones)",
+        "Orden de pago cancelada en BANRURAL"
+      ],
+      "costo": "Variable según avalúo catastral",
+      "tiempo": "Mismo día para pagos; 10 días hábiles para actualizaciones",
+      "dependencia": "Tesorería Municipal"
+    },
+    {
+      "id": 4,
+      "slug": "boleto-de-ornato",
+      "nombre": "Boleto de Ornato",
+      "categoria": "Impuestos y Tesorería",
+      "descripcion": "Contribución anual obligatoria para vecinos y personas que laboran en el municipio, destinada al ornato y mejoramiento de la ciudad.",
+      "requisitos": [
+        "Fotocopia de DPI",
+        "Constancia de ingresos o autoevaluación de renta (define el monto a pagar)"
+      ],
+      "costo": "Desde Q10.00 según renta declarada",
+      "tiempo": "Mismo día",
+      "dependencia": "Tesorería Municipal"
+    },
+    {
+      "id": 5,
+      "slug": "solvencia-municipal",
+      "nombre": "Solvencia Municipal",
+      "categoria": "Certificaciones",
+      "descripcion": "Constancia de no tener deudas pendientes con la municipalidad, requerida para traspasos, licencias y otros trámites.",
+      "requisitos": [
+        "Fotocopia de DPI",
+        "Último recibo de pago de IUSI (si aplica)",
+        "Boleto de ornato del año en curso"
+      ],
+      "costo": "Q25.00",
+      "tiempo": "24 horas",
+      "dependencia": "Tesorería Municipal"
+    },
+    {
+      "id": 6,
+      "slug": "licencia-de-construccion",
       "nombre": "Licencia de Construcción",
       "categoria": "Construcción",
-      "descripcion": "Permiso municipal para construcción, remodelación o ampliación de inmuebles.",
+      "descripcion": "Permiso municipal para construcción, remodelación o ampliación de inmuebles dentro del municipio.",
       "requisitos": [
         "Fotocopia de DPI del propietario",
         "Escritura del inmueble o contrato de arrendamiento",
         "Planos arquitectónicos firmados por profesional colegiado",
         "Cálculo estructural (para construcciones nuevas)",
-        "Constancia de pago IUSI actualizado"
+        "Constancia de pago de IUSI actualizado",
+        "Solvencia municipal"
       ],
-      "costo": "Variable según metros cuadrados",
+      "costo": "Variable según metros cuadrados de construcción",
       "tiempo": "15 días hábiles",
       "dependencia": "Dirección de Planificación Municipal"
-    },
-    {
-      "id": 2,
-      "nombre": "Licencia de Operación de Negocio",
-      "categoria": "Comercio",
-      "descripcion": "Autorización municipal para operar establecimientos comerciales o de servicios.",
-      "requisitos": [
-        "Fotocopia de DPI del propietario",
-        "RTU (Registro Tributario Unificado)",
-        "Patente de comercio",
-        "Certificado de salud (si aplica)",
-        "Constancia de bomberos",
-        "Plano de ubicación del local"
-      ],
-      "costo": "Q350 - Q1,500 según tipo de negocio",
-      "tiempo": "10 días hábiles",
-      "dependencia": "Dirección de Licencias y Regulaciones"
-    },
-    {
-      "id": 3,
-      "nombre": "Solvencia Municipal",
-      "categoria": "Certificaciones",
-      "descripcion": "Constancia de no tener deudas pendientes con la municipalidad.",
-      "requisitos": [
-        "Fotocopia de DPI",
-        "Último recibo de pago IUSI (si aplica)",
-        "Boleto de ornato del año en curso"
-      ],
-      "costo": "Q25",
-      "tiempo": "24 horas",
-      "dependencia": "Tesorería Municipal"
-    },
-    {
-      "id": 4,
-      "nombre": "Constancia de Residencia",
-      "categoria": "Certificaciones",
-      "descripcion": "Documento que certifica el domicilio del solicitante en el municipio.",
-      "requisitos": [
-        "Fotocopia de DPI",
-        "Recibo de servicio público (luz o agua) reciente",
-        "Dos testigos con DPI"
-      ],
-      "costo": "Q25",
-      "tiempo": "Mismo día",
-      "dependencia": "Secretaría Municipal"
-    },
-    {
-      "id": 5,
-      "nombre": "Permiso de Rótulo Publicitario",
-      "categoria": "Publicidad",
-      "descripcion": "Autorización para colocación de vallas, rótulos o publicidad exterior.",
-      "requisitos": [
-        "Solicitud en formato municipal",
-        "Fotocopia de DPI del propietario",
-        "Diseño del rótulo con medidas",
-        "Fotografía del lugar donde se colocará",
-        "Autorización del propietario del inmueble"
-      ],
-      "costo": "Según dimensiones del rótulo",
-      "tiempo": "7 días hábiles",
-      "dependencia": "Dirección de Planificación"
     }
   ],
   "dependencias": [
     {
       "id": 1,
       "nombre": "Despacho Municipal",
-      "responsable": "Ing. Juan Carlos López",
+      "responsable": "Juan Fernando López",
       "cargo": "Alcalde Municipal",
-      "telefono": "7761-2345 ext. 101",
+      "telefono": "7888-5200",
       "email": "alcalde@munixela.gob.gt",
       "horario": "Lunes a Viernes 8:00 - 17:00"
     },
@@ -140,7 +165,7 @@
       "nombre": "Tesorería Municipal",
       "responsable": "Lic. María Fernanda Morales",
       "cargo": "Tesorera",
-      "telefono": "7761-2345 ext. 201",
+      "telefono": "7888-5200 ext. 201",
       "email": "tesoreria@munixela.gob.gt",
       "horario": "Lunes a Viernes 8:00 - 17:00"
     },
@@ -149,7 +174,7 @@
       "nombre": "Dirección de Planificación",
       "responsable": "Arq. Roberto García",
       "cargo": "Director",
-      "telefono": "7761-2345 ext. 301",
+      "telefono": "7888-5200 ext. 301",
       "email": "planificacion@munixela.gob.gt",
       "horario": "Lunes a Viernes 8:00 - 17:00"
     },
@@ -158,7 +183,7 @@
       "nombre": "Oficina Municipal de Agua",
       "responsable": "Ing. Patricia Hernández",
       "cargo": "Jefa de Agua",
-      "telefono": "7761-2345 ext. 401",
+      "telefono": "7888-5200 ext. 401",
       "email": "agua@munixela.gob.gt",
       "horario": "Lunes a Viernes 8:00 - 17:00"
     },
@@ -167,7 +192,7 @@
       "nombre": "Policía Municipal de Tránsito",
       "responsable": "Cmdte. Luis Méndez",
       "cargo": "Comandante PMT",
-      "telefono": "7761-2345 ext. 501",
+      "telefono": "7888-5200 ext. 501",
       "email": "pmt@munixela.gob.gt",
       "horario": "24 horas"
     }
@@ -208,12 +233,73 @@
       }
     ]
   },
+  "indicadores": {
+    "tiempoPromedioRespuesta": "48 horas",
+    "canalesAtencion": 4,
+    "canalesDetalle": ["Presencial", "Teléfono", "WhatsApp", "Portal web"]
+  },
+  "chatbot": {
+    "mensajeBienvenida": "¡Hola! Soy el asistente virtual de la Municipalidad de Quetzaltenango. ¿En qué puedo ayudarte?",
+    "mensajeNoEncontrado": "No tengo una respuesta exacta para eso todavía. Podés llamarnos al 7888-5200 o escribirnos por WhatsApp para atención personalizada.",
+    "faqs": [
+      {
+        "pregunta": "¿Cuál es el horario de atención?",
+        "respuesta": "Atendemos de lunes a viernes de 8:00 a.m. a 5:00 p.m. en el edificio municipal, 10 y 11 avenidas entre 4a. y 6a. calle, zona 1.",
+        "palabrasClave": ["horario", "hora", "atencion", "abren", "cierran"]
+      },
+      {
+        "pregunta": "¿Cómo saco mi boleto de ornato?",
+        "respuesta": "Presentate en Tesorería Municipal con tu DPI. El monto se calcula según tu renta declarada, desde Q10.00. Mirá el detalle en la sección de Trámites.",
+        "palabrasClave": ["ornato", "boleto"]
+      },
+      {
+        "pregunta": "¿Dónde veo los requisitos de un trámite?",
+        "respuesta": "En la sección 'Trámites' encontrás el catálogo completo con requisitos, costo y tiempo de cada uno. Podés buscar por nombre o categoría.",
+        "palabrasClave": ["requisito", "tramite", "documentos"]
+      },
+      {
+        "pregunta": "¿Dónde están ubicados?",
+        "respuesta": "Estamos en 10 y 11 avenidas, entre 4a. y 6a. calle, zona 1, Quetzaltenango (código postal 09001).",
+        "palabrasClave": ["ubicacion", "direccion", "donde estan", "llegar"]
+      },
+      {
+        "pregunta": "¿Cuál es su número de teléfono?",
+        "respuesta": "Podés llamarnos al 7888-5200 o escribirnos por WhatsApp usando el botón verde flotante.",
+        "palabrasClave": ["telefono", "numero", "whatsapp", "llamar", "contacto"]
+      },
+      {
+        "pregunta": "¿Cómo pago el IUSI?",
+        "respuesta": "El IUSI se paga en BANRURAL con tu orden de pago o número de cuenta catastral. Podés generarla o actualizarla en Tesorería Municipal.",
+        "palabrasClave": ["iusi", "impuesto"]
+      },
+      {
+        "pregunta": "¿Cómo obtengo mi solvencia municipal?",
+        "respuesta": "La solvencia municipal tiene un costo de Q25.00 y se entrega en 24 horas. Necesitás tu DPI y el boleto de ornato del año en curso.",
+        "palabrasClave": ["solvencia"]
+      },
+      {
+        "pregunta": "¿Cómo hago un traspaso de inmueble?",
+        "respuesta": "El traspaso requiere aviso notarial, DPI, escritura y una orden de pago de Q50.00 cancelada en BANRURAL. Mirá el detalle completo en Trámites.",
+        "palabrasClave": ["traspaso", "inmueble", "propiedad"]
+      },
+      {
+        "pregunta": "¿Cómo hago mi inscripción catastral?",
+        "respuesta": "Necesitás tu DPI, escritura o documento que acredite posesión, un plano o croquis del inmueble y la constancia de colindancias firmada por vecinos. Es sin costo y toma 15 días hábiles porque incluye inspección de campo.",
+        "palabrasClave": ["catastral", "catastro", "inscripcion"]
+      },
+      {
+        "pregunta": "¿Qué necesito para una licencia de construcción?",
+        "respuesta": "DPI del propietario, escritura o contrato de arrendamiento, planos firmados por profesional colegiado, cálculo estructural si es obra nueva, IUSI al día y solvencia municipal. Toma 15 días hábiles y el costo varía según los metros cuadrados.",
+        "palabrasClave": ["construccion", "licencia", "planos", "construir"]
+      }
+    ]
+  },
   "servicios": {
     "ubicaciones": [
       {
         "nombre": "Edificio Municipal",
         "tipo": "Oficina",
-        "direccion": "4a. Calle 13-62, Zona 1",
+        "direccion": "10 y 11 avenidas, entre 4a. y 6a. calle, zona 1",
         "lat": 14.8344,
         "lng": -91.5189
       },

@@ -6,7 +6,7 @@ const { municipalidad } = mockData;
 // assets
 import logo from "../assets/images/logo.webp";
 // components
-import AlertDialog from "../components/AlertDialog.astro";
+import Chatbot from "../components/Chatbot.astro";
 ---
 
 <!doctype html>
@@ -264,31 +264,6 @@ import AlertDialog from "../components/AlertDialog.astro";
         transform: scale(1.1);
       }
 
-      /* CHATBOT BUTTON */
-      .chatbot-float {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: var(--blue-primary);
-        color: white;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 28px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        cursor: pointer;
-        transition: transform 0.2s;
-        z-index: 1000;
-        border: none;
-      }
-
-      .chatbot-float:hover {
-        transform: scale(1.1);
-      }
-
       /* RESPONSIVE */
       @media (max-width: 768px) {
         .mobile-menu-btn {
@@ -330,14 +305,10 @@ import AlertDialog from "../components/AlertDialog.astro";
           font-size: 16px;
         }
 
-        .whatsapp-float,
-        .chatbot-float {
+        .whatsapp-float {
           width: 50px;
           height: 50px;
           font-size: 24px;
-        }
-
-        .whatsapp-float {
           bottom: 70px;
         }
       }
@@ -425,31 +396,18 @@ import AlertDialog from "../components/AlertDialog.astro";
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a
+    <!-- <a
       href="https://wa.me/{municipalidad.contacto.whatsapp.replace('+', '')}"
       class="whatsapp-float"
       target="_blank"
       title="Contáctanos por WhatsApp"
     >
       💬
-    </a>
+    </a> -->
 
-    <!-- Chatbot Float Button -->
-    <button
-      class="chatbot-float"
-      onclick="openAlertDialog('chatbot-dialog')"
-      title="Asistente Virtual"
-    >
-      🤖
-    </button>
 
-    <!-- Alert Dialogs -->
-    <AlertDialog
-      id="chatbot-dialog"
-      title="🤖 Chatbot en desarrollo"
-      description={`Esta funcionalidad estará disponible próximamente. Por ahora, puedes contactarnos vía WhatsApp usando el botón verde o llamando al ${municipalidad.contacto.telefono}.`}
-      cancelText="Cerrar"
-    />
+    <!-- Chatbot -->
+    <Chatbot />
 
     <script>
       function toggleMenu() {
