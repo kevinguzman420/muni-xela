@@ -1,0 +1,54 @@
+/* Sistema de diseño institucional compartido (sitio público + panel administrativo) */
+:root {
+  /* Paleta institucional Xela — crema como base, azul/rojo/dorado del escudo */
+  --cream: #f6f1e6;
+  --cream-alt: #efe7d4;
+  --paper: #fffdf9;
+  --ink: #201d17;
+  --ink-muted: #6b6455;
+
+  --navy: #0f2c52;
+  --navy-dark: #0a1f3b;
+  --blue: #1a4bad;
+  --blue-tint: #e7edf6;
+
+  --red: #a61e2a;
+  --red-tint: #f6e6e6;
+
+  --gold: #a3812f;
+  --gold-light: #c9a227;
+
+  --green: #4c7a4f;
+  --border: #e1d8c2;
+
+  /* compat con estilos existentes de páginas */
+  --blue-primary: var(--blue);
+  --blue-dark: var(--navy);
+  --blue-light: var(--blue);
+  --gray-50: var(--cream-alt);
+  --gray-100: #ece4d2;
+  --gray-200: var(--border);
+  --gray-300: #d6cbae;
+  --gray-600: var(--ink-muted);
+  --gray-700: #4a4438;
+  --gray-900: var(--ink);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background: var(--cream);
+}
+
+h1, h2, h3, h4 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

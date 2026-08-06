@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SkylineMotif from '../components/SkylineMotif.astro';
 import mockData from '../data/mockData.json';
 const { municipalidad } = mockData;
 ---
@@ -7,15 +9,24 @@ const { municipalidad } = mockData;
 <BaseLayout title="Quejas y Sugerencias - Municipalidad de Quetzaltenango">
   <style>
     .page-header {
-      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
       color: white;
-      padding: 50px 20px;
+      padding: 56px 20px;
       text-align: center;
     }
 
     .page-header h1 {
-      font-size: 36px;
-      margin-bottom: 12px;
+      position: relative;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      position: relative;
+      font-family: "Inter", sans-serif;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .content-section {
@@ -25,10 +36,10 @@ const { municipalidad } = mockData;
     }
 
     .form-container {
-      background: white;
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       padding: 40px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
     }
 
     .form-group {
@@ -46,8 +57,10 @@ const { municipalidad } = mockData;
     input, select, textarea {
       width: 100%;
       padding: 12px 16px;
-      border: 2px solid var(--gray-300);
-      border-radius: 8px;
+      border: 1px solid var(--gray-300);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 6px;
       font-size: 15px;
       font-family: 'Inter', sans-serif;
       transition: border-color 0.3s;
@@ -68,7 +81,7 @@ const { municipalidad } = mockData;
       color: white;
       border: none;
       padding: 14px 40px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
@@ -81,17 +94,31 @@ const { municipalidad } = mockData;
     }
 
     .info-box {
-      background: var(--gray-50);
-      border-left: 4px solid var(--blue-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--cream-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
       padding: 20px;
       margin-bottom: 30px;
-      border-radius: 8px;
+      border-radius: 6px;
+    }
+
+    .info-box .info-icon {
+      color: var(--navy);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .info-box h3 {
-      color: var(--blue-primary);
-      margin-bottom: 12px;
-      font-size: 18px;
+      font-family: "Inter", sans-serif;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .info-box p {
@@ -101,17 +128,21 @@ const { municipalidad } = mockData;
   </style>
 
   <div class="page-header">
+    <SkylineMotif opacity={0.14} />
     <h1>Sistema de Tickets</h1>
     <p>Quejas, Sugerencias y Solicitudes</p>
   </div>
 
   <div class="content-section">
     <div class="info-box">
-      <h3>💡 ¿Cómo funciona?</h3>
-      <p>
-        Al enviar tu solicitud, recibirás un número de ticket único para dar seguimiento.
-        Nuestro equipo te responderá en un plazo máximo de 48 horas hábiles.
-      </p>
+      <span class="info-icon"><Icon name="chat" size="22px" /></span>
+      <div>
+        <h3>¿Cómo funciona?</h3>
+        <p>
+          Al enviar tu solicitud, recibirás un número de ticket único para dar seguimiento.
+          Nuestro equipo te responderá en un plazo máximo de 48 horas hábiles.
+        </p>
+      </div>
     </div>
 
     <div class="form-container">

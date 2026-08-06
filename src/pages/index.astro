@@ -1,45 +1,95 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import SkylineMotif from "../components/SkylineMotif.astro";
 import mockData from "../data/mockData.json";
-const { municipalidad, noticias } = mockData;
+const { municipalidad, noticias, indicadores } = mockData;
 ---
 
 <BaseLayout title="Inicio - Municipalidad de Quetzaltenango">
   <style>
     .hero {
-      background: linear-gradient(
-        135deg,
-        var(--blue-dark) 0%,
-        var(--blue-primary) 100%
-      );
+      position: relative;
+      background: var(--navy);
       color: white;
-      padding: 80px 20px;
+      padding: 90px 20px 70px;
       text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 18px;
+      position: relative;
     }
 
     .hero h1 {
-      font-size: 42px;
-      font-weight: 700;
-      margin-bottom: 16px;
+      position: relative;
+      font-size: 44px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .hero p {
-      font-size: 18px;
-      opacity: 0.9;
-      max-width: 700px;
+      position: relative;
+      font-family: "Inter", sans-serif;
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 640px;
       margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .indicators {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .indicator strong {
+      display: block;
+      font-family: "Source Serif 4", serif;
+      font-size: 30px;
+      color: var(--gold-light);
+    }
+
+    .indicator span {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .quick-access {
-      padding: 60px 20px;
-      background: white;
+      padding: 70px 20px;
+      background: var(--cream);
     }
 
     .quick-access h2 {
       text-align: center;
-      font-size: 32px;
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .section-lede {
+      text-align: center;
+      color: var(--ink-muted);
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
       margin-bottom: 40px;
-      color: var(--blue-primary);
     }
 
     .cards-grid {
@@ -51,12 +101,12 @@ const { municipalidad, noticias } = mockData;
     }
 
     .card {
-      background: white;
-      border: 2px solid var(--gray-200);
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       padding: 32px 24px;
       text-align: center;
-      transition: all 0.3s;
+      transition: all 0.25s;
       cursor: pointer;
       text-decoration: none;
       color: inherit;
@@ -65,20 +115,27 @@ const { municipalidad, noticias } = mockData;
 
     .card:hover {
       border-color: var(--blue-primary);
-      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.15);
-      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 44, 82, 0.1);
+      transform: translateY(-3px);
     }
 
     .card-icon {
-      font-size: 56px;
-      margin-bottom: 16px;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--blue-tint);
       color: var(--blue-primary);
+      font-size: 24px;
     }
 
     .card h3 {
-      font-size: 20px;
+      font-size: 19px;
       margin-bottom: 8px;
-      color: var(--blue-primary);
+      color: var(--navy);
     }
 
     .card p {
@@ -87,9 +144,10 @@ const { municipalidad, noticias } = mockData;
     }
 
     .alcalde-message {
-      /* background: var(--gray-50); */
-      background: #f4f3f5;
-      padding: 60px 20px;
+      background: var(--cream-alt);
+      padding: 70px 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .alcalde-content {
@@ -97,29 +155,36 @@ const { municipalidad, noticias } = mockData;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 200px 1fr;
-      gap: 40px;
+      gap: 44px;
       align-items: start;
     }
 
     .alcalde-photo {
       width: 200px;
       height: 250px;
-      background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 80px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(15, 44, 82, 0.12);
+    }
+
+    .alcalde-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .alcalde-text h2 {
-      font-size: 28px;
-      margin-bottom: 8px;
-      color: var(--blue-primary);
+      font-size: 27px;
+      margin-bottom: 6px;
+      color: var(--navy);
     }
 
     .alcalde-text .cargo {
-      font-size: 16px;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--gold);
       font-weight: 600;
       margin-bottom: 20px;
@@ -127,21 +192,21 @@ const { municipalidad, noticias } = mockData;
 
     .alcalde-text p {
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.75;
       color: var(--gray-700);
       text-align: justify;
     }
 
     .news-section {
-      padding: 60px 20px;
-      background: white;
+      padding: 70px 20px;
+      background: var(--cream);
     }
 
     .news-section h2 {
       text-align: center;
-      font-size: 32px;
-      margin-bottom: 40px;
-      color: var(--blue-primary);
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: var(--navy);
     }
 
     .news-grid {
@@ -153,16 +218,17 @@ const { municipalidad, noticias } = mockData;
     }
 
     .news-card {
-      background: white;
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s;
+      transition: all 0.25s;
     }
 
     .news-card:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 12px 28px rgba(15, 44, 82, 0.12);
       transform: translateY(-4px);
+      border-color: var(--blue-primary);
     }
 
     .news-image {
@@ -226,71 +292,58 @@ const { municipalidad, noticias } = mockData;
 
   <!-- Hero Section -->
   <section class="hero">
+    <SkylineMotif opacity={0.16} />
     <div class="container">
-      <h1>Bienvenido a la Plataforma Digital</h1>
+      <p class="hero-eyebrow">Municipalidad de Quetzaltenango</p>
+      <h1>Tu municipalidad, más cerca que nunca</h1>
       <p>
-        Tu municipalidad más cerca que nunca. Realiza trámites, consulta
-        información y mantente informado desde cualquier lugar.
+        Realiza trámites, consulta información y mantente informado desde
+        cualquier lugar. Un portal al servicio de los vecinos de Xela.
       </p>
+
+      <div class="indicators">
+        <div class="indicator">
+          <strong>6</strong>
+          <span>Trámites en línea</span>
+        </div>
+        <div class="indicator">
+          <strong>{indicadores.tiempoPromedioRespuesta}</strong>
+          <span>Tiempo promedio de respuesta</span>
+        </div>
+        <div class="indicator">
+          <strong>{indicadores.canalesAtencion}</strong>
+          <span>Canales de atención</span>
+        </div>
+        <div class="indicator">
+          <strong>{municipalidad.poblacion}</strong>
+          <span>Vecinos representados</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Quick Access -->
   <section class="quick-access">
     <h2>Accesos Rápidos</h2>
+    <p class="section-lede">Los servicios más solicitados por los vecinos</p>
     <div class="cards-grid">
       <a href="/tramites" class="card">
-        <!-- <div class="card-icon">📋</div> -->
-        <div class="card-icon">
-          <svg width="1em" height="1em" viewBox="0 0 32 32">
-            <path d="M0 0h32v32H0z" fill="none"></path>
-            <path
-              fill="currentColor"
-              d="M24.5 3A4.5 4.5 0 0 1 29 7.5v17a4.5 4.5 0 0 1-4.5 4.5h-17A4.5 4.5 0 0 1 3 24.5v-17A4.5 4.5 0 0 1 7.5 3zM10 19a3 3 0 1 0 0 6a3 3 0 0 0 0-6m0 2a1 1 0 1 1 0 2a1 1 0 0 1 0-2m6 0a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2zm-6-10a3 3 0 1 0 0 6a3 3 0 0 0 0-6m0 2a1 1 0 1 1 0 2a1 1 0 0 1 0-2m6 0a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2zM8 7a1 1 0 0 0 0 2h16a1 1 0 1 0 0-2z"
-            ></path>
-          </svg>
-        </div>
+        <div class="card-icon"><Icon name="checklist" size="26px" /></div>
         <h3>Trámites</h3>
         <p>Consulta requisitos y realiza trámites municipales</p>
       </a>
       <a href="/tickets" class="card">
-        <!-- <div class="card-icon">🎫</div> -->
-        <div class="card-icon">
-          <svg width="1em" height="1em" viewBox="0 0 48 48">
-            <path d="M0 0h48v48H0z" fill="none"></path>
-            <path
-              fill="currentColor"
-              fill-rule="evenodd"
-              d="M6 20.5C6 12.492 12.492 6 20.5 6h7C35.508 6 42 12.492 42 20.5S35.508 35 27.5 35h-.7v7S6 38.5 6 20.5m21.691-8.018c1.03.684 1.807 1.793 1.807 3.28c0 1.578-.637 2.738-1.668 3.448a4.5 4.5 0 0 1-1.33.614v1.532a1.5 1.5 0 1 1-3 0v-2.797a1.5 1.5 0 0 1 1.4-1.497c.554-.037.974-.147 1.228-.322a.7.7 0 0 0 .24-.272c.06-.12.13-.334.13-.707c0-.312-.123-.552-.468-.782c-.392-.26-1.022-.452-1.779-.476c-.748-.024-1.475.122-2.01.381c-.536.26-.732.552-.788.767a1.5 1.5 0 1 1-2.905-.746c.344-1.341 1.348-2.217 2.385-2.72c1.04-.505 2.263-.718 3.414-.681c1.142.036 2.362.324 3.344.978M25 29a2 2 0 1 0 0-4a2 2 0 0 0 0 4"
-              clip-rule="evenodd"></path>
-          </svg>
-        </div>
+        <div class="card-icon"><Icon name="ticket" size="26px" /></div>
         <h3>Quejas y Sugerencias</h3>
         <p>Sistema de tickets para atención ciudadana</p>
       </a>
       <a href="/transparencia" class="card">
-        <div class="card-icon">
-          <svg width="1em" height="1em" viewBox="0 0 512 512">
-            <path d="M0 0h512v512H0z" fill="none"></path>
-            <path
-              fill="currentColor"
-              d="M104 496H72a24 24 0 0 1-24-24V328a24 24 0 0 1 24-24h32a24 24 0 0 1 24 24v144a24 24 0 0 1-24 24m224 0h-32a24 24 0 0 1-24-24V232a24 24 0 0 1 24-24h32a24 24 0 0 1 24 24v240a24 24 0 0 1-24 24m112 0h-32a24 24 0 0 1-24-24V120a24 24 0 0 1 24-24h32a24 24 0 0 1 24 24v352a24 24 0 0 1-24 24m-224 0h-32a24 24 0 0 1-24-24V40a24 24 0 0 1 24-24h32a24 24 0 0 1 24 24v432a24 24 0 0 1-24 24"
-            ></path>
-          </svg>
-        </div>
+        <div class="card-icon"><Icon name="chart" size="26px" /></div>
         <h3>Transparencia</h3>
         <p>Presupuestos, compras y rendición de cuentas</p>
       </a>
       <a href="/directorio" class="card">
-        <div class="card-icon">
-          <svg width="1em" height="1em" viewBox="0 0 24 24">
-            <path d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              fill="currentColor"
-              d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.28-.28.67-.36 1.02-.25c1.12.37 2.32.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57c.11.35.03.74-.25 1.02z"
-            ></path>
-          </svg>
-        </div>
+        <div class="card-icon"><Icon name="building" size="26px" /></div>
         <h3>Directorio</h3>
         <p>Contacta a las dependencias municipales</p>
       </a>
@@ -302,9 +355,7 @@ const { municipalidad, noticias } = mockData;
     <div class="alcalde-content">
       <div class="alcalde-photo">
         <img
-          src="
-        https://www.regionmas.com/uploads/blog/1687821456.jpg
-        "
+          src="/images/alcalde.jpg"
           width="300"
           height="300"
           alt="Alcalde Municipal"

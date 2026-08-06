@@ -1,0 +1,44 @@
+---
+// Motivo distintivo: silueta de línea del Volcán Santa María + luna creciente,
+// referencia directa al lema "Bajo la luz de la luna / Uxe' saqil ri ik'".
+// Se usa como fondo discreto en el hero y como marca de agua en el footer.
+interface Props {
+  opacity?: number;
+  color?: string;
+}
+const { opacity = 0.14, color = "currentColor" } = Astro.props;
+---
+
+<svg
+  class="skyline-motif"
+  viewBox="0 0 1200 300"
+  preserveAspectRatio="none"
+  style={`opacity:${opacity}; color:${color};`}
+  aria-hidden="true"
+>
+  <path
+    d="M0 300 L170 300 L270 190 L340 235 L470 90 L600 235 L700 195 L790 300 L1200 300"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <path
+    d="M990 70a26 26 0 1 0 13 41.4A30 30 0 0 1 990 70z"
+    fill="currentColor"
+    stroke="none"
+  />
+</svg>
+
+<style>
+  .skyline-motif {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>

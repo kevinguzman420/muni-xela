@@ -1,20 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SkylineMotif from '../components/SkylineMotif.astro';
 import mockData from '../data/mockData.json';
 const { transparencia } = mockData;
+
+const estadoClass = {
+  "Completado": "estado-completado",
+  "En ejecución": "estado-proceso",
+  "Planificado": "estado-planificado",
+} as Record<string, string>;
 ---
 
 <BaseLayout title="Transparencia - Municipalidad de Quetzaltenango">
   <style>
     .page-header {
-      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
       color: white;
-      padding: 50px 20px;
+      padding: 56px 20px;
       text-align: center;
     }
 
     .page-header h1 {
-      font-size: 36px;
+      position: relative;
+      font-size: 34px;
+    }
+
+    .page-header p {
+      position: relative;
+      font-family: "Inter", sans-serif;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .content-section {
@@ -23,26 +40,162 @@ const { transparencia } = mockData;
       padding: 60px 20px;
     }
 
+    .official-portal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: var(--navy);
+      color: white;
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 56px;
+    }
+
+    .official-portal h3 {
+      font-size: 19px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .official-portal p {
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .official-portal .btn-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-light);
+      color: var(--navy-dark);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .official-portal .btn-portal:hover {
+      opacity: 0.85;
+    }
+
     .section-title {
-      font-size: 28px;
-      color: var(--blue-primary);
-      margin-bottom: 30px;
+      font-size: 25px;
+      color: var(--navy);
+      margin-bottom: 8px;
       padding-bottom: 12px;
-      border-bottom: 3px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-note {
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+
+    .proyectos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .proyecto-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .proyecto-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 44, 82, 0.1);
+    }
+
+    .proyecto-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: var(--blue-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-primary);
+    }
+
+    .proyecto-card-content {
+      padding: 20px;
+    }
+
+    .proyecto-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .proyecto-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .proyecto-meta {
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .proyecto-card p.desc {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .proyecto-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--gray-200);
+      padding-top: 12px;
+    }
+
+    .proyecto-monto {
+      font-weight: 700;
+      color: var(--navy);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      background: white;
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
       margin-bottom: 60px;
     }
 
     thead {
-      background: var(--blue-primary);
+      background: var(--navy);
       color: white;
     }
 
@@ -50,7 +203,10 @@ const { transparencia } = mockData;
       padding: 16px;
       text-align: left;
       font-weight: 600;
-      font-size: 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     td {
@@ -64,52 +220,65 @@ const { transparencia } = mockData;
     }
 
     tbody tr:hover {
-      background: var(--gray-50);
+      background: var(--cream-alt);
     }
 
     .download-btn {
-      background: var(--green);
-      color: white;
-      border: none;
-      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-primary);
+      padding: 7px 14px;
       border-radius: 6px;
       font-size: 13px;
+      font-family: "Inter", sans-serif;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: background 0.2s, color 0.2s;
     }
 
     .download-btn:hover {
-      background: #047857;
+      background: var(--blue-primary);
+      color: white;
     }
 
     .estado-badge {
       padding: 4px 12px;
       border-radius: 12px;
+      font-family: "Inter", sans-serif;
       font-size: 12px;
       font-weight: 600;
     }
 
     .estado-completado {
-      background: #d1fae5;
-      color: #065f46;
+      background: #e1ece1;
+      color: #2f5b32;
     }
 
     .estado-proceso {
-      background: #fef3c7;
-      color: #92400e;
+      background: var(--gold-light);
+      color: var(--navy-dark);
+      opacity: 0.9;
+    }
+
+    .estado-planificado {
+      background: var(--cream-alt);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
     }
 
     .progress-bar {
       width: 100%;
-      height: 24px;
+      height: 22px;
       background: var(--gray-200);
-      border-radius: 12px;
+      border-radius: 4px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--green), #10b981);
+      background: var(--green);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -131,13 +300,58 @@ const { transparencia } = mockData;
   </style>
 
   <div class="page-header">
+    <SkylineMotif opacity={0.14} />
     <h1>Portal de Transparencia</h1>
     <p>Acceso a información pública municipal</p>
   </div>
 
   <div class="content-section">
+    <div class="official-portal">
+      <div>
+        <h3>Portal Oficial de Transparencia</h3>
+        <p>
+          Quetzaltenango ya cuenta con un portal de transparencia oficial que
+          cumple con la Ley de Acceso a la Información Pública (Decreto
+          57-2008) y es evaluado por la PDH. En vez de duplicarlo, esta
+          plataforma se integra con él: acá encontrás un resumen, y en el
+          portal oficial el detalle completo y actualizado.
+        </p>
+      </div>
+      <a href="https://munixela.laip.gt/" target="_blank" rel="noopener" class="btn-portal">
+        <Icon name="arrow" size="16px" /> Ir al portal oficial
+      </a>
+    </div>
+
+    <!-- Proyectos Municipales -->
+    <h2 class="section-title"><Icon name="building" size="22px" /> Proyectos Municipales</h2>
+    <p class="section-note">Obras y proyectos financiados con fondos municipales, con su estado de avance.</p>
+    <div class="proyectos-grid">
+      {transparencia.proyectos.map((p) => (
+        <div class="proyecto-card">
+          {p.imagen ? (
+            <img src={p.imagen} alt={p.nombre} class="proyecto-image" />
+          ) : (
+            <div class="proyecto-image"><Icon name="building" size="32px" /></div>
+          )}
+          <div class="proyecto-card-content">
+            <div class="proyecto-card-top">
+              <h3>{p.nombre}</h3>
+              <span class={`estado-badge ${estadoClass[p.estado]}`}>{p.estado}</span>
+            </div>
+            <p class="proyecto-meta">{p.categoria} · {p.zona}</p>
+            <p class="desc">{p.descripcion}</p>
+            <div class="proyecto-card-footer">
+              <span class="proyecto-monto">{p.monto}</span>
+              <span>{new Date(p.fecha).toLocaleDateString('es-GT', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
     <!-- Presupuesto -->
-    <h2 class="section-title">📊 Presupuesto Municipal</h2>
+    <h2 class="section-title"><Icon name="chart" size="22px" /> Presupuesto Municipal</h2>
+    <p class="section-note">Resumen del presupuesto anual. El detalle línea por línea está disponible en el portal oficial.</p>
     <table>
       <thead>
         <tr>
@@ -162,8 +376,8 @@ const { transparencia } = mockData;
               </div>
             </td>
             <td>
-              <button class="download-btn" onclick="alert('🚧 Documento disponible próximamente')">
-                📄 Descargar
+              <button class="download-btn" onclick="alert('Documento disponible próximamente')">
+                <Icon name="document" size="14px" /> Descargar
               </button>
             </td>
           </tr>
@@ -172,7 +386,8 @@ const { transparencia } = mockData;
     </table>
 
     <!-- Compras -->
-    <h2 class="section-title">🛒 Compras y Contrataciones</h2>
+    <h2 class="section-title"><Icon name="cart" size="22px" /> Compras y Contrataciones</h2>
+    <p class="section-note">Adquisiciones y contrataciones municipales recientes.</p>
     <table>
       <thead>
         <tr>
@@ -201,20 +416,21 @@ const { transparencia } = mockData;
     </table>
 
     <!-- Documentos Adicionales -->
-    <h2 class="section-title">📑 Documentos de Transparencia</h2>
-    <div style="background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h2 class="section-title"><Icon name="document" size="20px" /> Documentos de Transparencia</h2>
+    <p class="section-note">Documentos institucionales de referencia rápida.</p>
+    <div style="background: var(--paper); border: 1px solid var(--border); padding: 8px 32px; border-radius: 6px;">
       <ul style="list-style: none; padding: 0;">
-        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200);">
+        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
           <strong>Memoria de Labores 2025</strong>
-          <button class="download-btn" style="float: right;" onclick="alert('🚧 Documento disponible próximamente')">📄 Descargar PDF</button>
+          <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar PDF</button>
         </li>
-        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200);">
+        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
           <strong>Organigrama Institucional</strong>
-          <button class="download-btn" style="float: right;" onclick="alert('🚧 Documento disponible próximamente')">📄 Descargar PDF</button>
+          <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar PDF</button>
         </li>
-        <li style="padding: 16px 0;">
+        <li style="padding: 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
           <strong>Plan Operativo Anual (POA) 2026</strong>
-          <button class="download-btn" style="float: right;" onclick="alert('🚧 Documento disponible próximamente')">📄 Descargar PDF</button>
+          <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar PDF</button>
         </li>
       </ul>
     </div>

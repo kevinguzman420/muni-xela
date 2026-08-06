@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SkylineMotif from '../components/SkylineMotif.astro';
 import mockData from '../data/mockData.json';
 const { tramites } = mockData;
 ---
@@ -7,20 +9,25 @@ const { tramites } = mockData;
 <BaseLayout title="Trámites - Municipalidad de Quetzaltenango">
   <style>
     .page-header {
-      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
       color: white;
-      padding: 50px 20px;
+      padding: 56px 20px;
       text-align: center;
     }
 
     .page-header h1 {
-      font-size: 36px;
-      margin-bottom: 12px;
+      position: relative;
+      font-size: 34px;
+      margin-bottom: 10px;
     }
 
     .page-header p {
+      position: relative;
+      font-family: "Inter", sans-serif;
       font-size: 16px;
-      opacity: 0.9;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .content-section {
@@ -37,10 +44,12 @@ const { tramites } = mockData;
     .search-input {
       width: 100%;
       max-width: 600px;
-      padding: 16px 20px;
-      font-size: 16px;
-      border: 2px solid var(--gray-300);
-      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-family: "Inter", sans-serif;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       outline: none;
       transition: border-color 0.3s;
     }
@@ -55,15 +64,15 @@ const { tramites } = mockData;
     }
 
     .tramite-card {
-      background: white;
-      border: 1px solid var(--gray-200);
-      border-radius: 12px;
-      padding: 24px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
       transition: all 0.3s;
     }
 
     .tramite-card:hover {
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 8px 20px rgba(15, 44, 82, 0.1);
       border-color: var(--blue-primary);
     }
 
@@ -76,17 +85,22 @@ const { tramites } = mockData;
     }
 
     .tramite-card h3 {
-      font-size: 22px;
-      color: var(--blue-primary);
+      font-size: 21px;
+      color: var(--navy);
       margin-bottom: 8px;
     }
 
     .categoria-badge {
-      background: var(--gold-light);
-      color: white;
-      padding: 6px 16px;
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 14px;
       border-radius: 20px;
-      font-size: 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -103,8 +117,9 @@ const { tramites } = mockData;
       gap: 16px;
       margin-bottom: 20px;
       padding: 16px;
-      background: var(--gray-50);
-      border-radius: 8px;
+      background: var(--cream-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
 
     .detail-item {
@@ -112,8 +127,10 @@ const { tramites } = mockData;
     }
 
     .detail-item strong {
-      display: block;
-      color: var(--blue-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--navy);
       margin-bottom: 4px;
     }
 
@@ -122,8 +139,13 @@ const { tramites } = mockData;
     }
 
     .requisitos h4 {
-      font-size: 16px;
-      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      color: var(--ink);
       margin-bottom: 12px;
     }
 
@@ -133,8 +155,10 @@ const { tramites } = mockData;
     }
 
     .requisitos li {
-      padding: 8px 0 8px 24px;
-      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
       font-size: 14px;
       color: var(--gray-700);
       border-bottom: 1px solid var(--gray-200);
@@ -144,12 +168,10 @@ const { tramites } = mockData;
       border-bottom: none;
     }
 
-    .requisitos li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
+    .requisitos li :global(svg) {
+      flex-shrink: 0;
+      margin-top: 3px;
       color: var(--green);
-      font-weight: bold;
     }
 
     .btn-iniciar {
@@ -157,8 +179,8 @@ const { tramites } = mockData;
       color: white;
       border: none;
       padding: 12px 32px;
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 6px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.3s;
@@ -186,17 +208,18 @@ const { tramites } = mockData;
   </style>
 
   <div class="page-header">
+    <SkylineMotif opacity={0.14} />
     <h1>Catálogo de Trámites Municipales</h1>
     <p>Encuentra todos los requisitos y costos para realizar tus trámites</p>
   </div>
 
   <div class="content-section">
     <div class="search-box">
-      <input 
-        type="text" 
-        class="search-input" 
+      <input
+        type="text"
+        class="search-input"
         id="searchInput"
-        placeholder="🔍 Buscar trámite por nombre o categoría..."
+        placeholder="Buscar trámite por nombre o categoría..."
       />
     </div>
 
@@ -209,29 +232,29 @@ const { tramites } = mockData;
               <span class="categoria-badge">{tramite.categoria}</span>
             </div>
           </div>
-          
+
           <p>{tramite.descripcion}</p>
 
           <div class="tramite-details">
             <div class="detail-item">
-              <strong>💰 Costo</strong>
+              <strong><Icon name="money" size="15px" /> Costo</strong>
               {tramite.costo}
             </div>
             <div class="detail-item">
-              <strong>⏱️ Tiempo</strong>
+              <strong><Icon name="clock" size="15px" /> Tiempo</strong>
               {tramite.tiempo}
             </div>
             <div class="detail-item">
-              <strong>🏢 Dependencia</strong>
+              <strong><Icon name="building" size="15px" /> Dependencia</strong>
               {tramite.dependencia}
             </div>
           </div>
 
           <div class="requisitos">
-            <h4>📋 Requisitos:</h4>
+            <h4><Icon name="checklist" size="16px" /> Requisitos</h4>
             <ul>
               {tramite.requisitos.map(req => (
-                <li>{req}</li>
+                <li><Icon name="check" size="14px" />{req}</li>
               ))}
             </ul>
           </div>

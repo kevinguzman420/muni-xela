@@ -1,0 +1,617 @@
+---
+// Panel administrativo — gestión de proyectos de Transparencia.
+// Vista demo: los cambios viven solo en memoria del navegador (no hay backend).
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import Icon from "../../components/Icon.astro";
+import mockData from "../../data/mockData.json";
+const { proyectos } = mockData.transparencia;
+
+const totalMonto = proyectos.reduce((sum, p) => {
+  const n = Number(p.monto.replace(/[^0-9]/g, ""));
+  return sum + (Number.isNaN(n) ? 0 : n);
+}, 0);
+const totalMontoFmt = "Q" + totalMonto.toLocaleString("es-GT");
+const enEjecucion = proyectos.filter((p) => p.estado === "En ejecución").length;
+const completados = proyectos.filter((p) => p.estado === "Completado").length;
+---
+
+<AdminLayout title="Proyectos Municipales" active="proyectos">
+  <style is:global>
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+
+    .stat-card .stat-value {
+      font-family: "Source Serif 4", serif;
+      font-size: 28px;
+      color: var(--navy);
+    }
+
+    .stat-card .stat-label {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-toolbar h2 {
+      font-size: 19px;
+      color: var(--navy);
+    }
+
+    .panel-toolbar p {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-primary);
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .panel-table-wrap {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--cream-alt);
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 18px;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--cream-alt);
+    }
+
+    .proyecto-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .proyecto-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      background: var(--blue-tint);
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-primary);
+    }
+
+    .proyecto-nombre {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .proyecto-categoria {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .estado-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .estado-completado { background: #e1ece1; color: #2f5b32; }
+    .estado-en-ejecucion { background: var(--blue-tint); color: var(--blue-primary); }
+    .estado-planificado { background: var(--cream-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      border-color: var(--blue-primary);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--red-tint);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 40px 18px;
+      color: var(--ink-muted);
+      font-family: "Inter", sans-serif;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 31, 59, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--paper);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    .modal-card h2 {
+      font-size: 21px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .modal-card .modal-subtitle {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-primary);
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--cream-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy-dark);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast :global(svg) {
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value">{proyectos.length}</div>
+      <div class="stat-label">Proyectos publicados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{totalMontoFmt}</div>
+      <div class="stat-label">Monto total invertido</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{enEjecucion}</div>
+      <div class="stat-label">En ejecución</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{completados}</div>
+      <div class="stat-label">Completados</div>
+    </div>
+  </div>
+
+  <div class="panel-toolbar">
+    <div>
+      <h2>Proyectos en el Portal de Transparencia</h2>
+      <p>Estos proyectos son los que ven los vecinos en la página pública de Transparencia.</p>
+    </div>
+    <button class="btn-primary" id="btnNuevoProyecto">
+      <Icon name="checklist" size="16px" /> Nuevo proyecto
+    </button>
+  </div>
+
+  <div class="panel-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Proyecto</th>
+          <th>Zona</th>
+          <th>Monto</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="proyectosBody">
+        {proyectos.map((p) => {
+          const estadoClass =
+            p.estado === "Completado" ? "estado-completado" :
+            p.estado === "En ejecución" ? "estado-en-ejecucion" : "estado-planificado";
+          return (
+            <tr>
+              <td>
+                <div class="proyecto-cell">
+                  <div class="proyecto-thumb" style={p.imagen ? `background-image:url(${p.imagen})` : ""}>
+                    {!p.imagen && <Icon name="building" size="18px" />}
+                  </div>
+                  <div>
+                    <div class="proyecto-nombre">{p.nombre}</div>
+                    <div class="proyecto-categoria">{p.categoria}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{p.zona}</td>
+              <td>{p.monto}</td>
+              <td><span class={`estado-badge ${estadoClass}`}>{p.estado}</span></td>
+              <td>{new Date(p.fecha).toLocaleDateString("es-GT", { year: "numeric", month: "short", day: "numeric" })}</td>
+              <td>
+                <div class="row-actions">
+                  <button class="icon-btn" title="Editar" onclick="window.toastDemo('Edición disponible en la versión final')">
+                    <Icon name="document" size="15px" />
+                  </button>
+                  <button class="icon-btn danger" title="Eliminar" onclick={`window.eliminarProyecto(this)`}>
+                    <Icon name="close" size="15px" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal: nuevo proyecto -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <h2>Nuevo proyecto</h2>
+      <p class="modal-subtitle">Esta información se mostrará en el Portal de Transparencia público.</p>
+
+      <form id="proyectoForm">
+        <div class="form-group">
+          <label for="nombre">Nombre del proyecto</label>
+          <input type="text" id="nombre" placeholder="Ej. Renovación de la Terminal de Buses" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <select id="categoria">
+              <option>Infraestructura Urbana</option>
+              <option>Servicios Públicos</option>
+              <option>Movilidad</option>
+              <option>Medio Ambiente</option>
+              <option>Salud</option>
+              <option>Educación</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="zona">Zona</label>
+            <input type="text" id="zona" placeholder="Ej. Zona 1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" placeholder="Breve descripción del proyecto..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="monto">Monto invertido (Q)</label>
+            <input type="text" id="monto" placeholder="Ej. 500,000" />
+          </div>
+          <div class="form-group">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="estado">Estado</label>
+            <select id="estado">
+              <option>Planificado</option>
+              <option>En ejecución</option>
+              <option>Completado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="imagen">Foto del proyecto</label>
+            <input type="file" id="imagen" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="documento">Documento de respaldo (PDF)</label>
+          <input type="file" id="documento" accept="application/pdf" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelar">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar proyecto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast">
+    <Icon name="check" size="16px" />
+    <span id="toastMsg">Listo</span>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("modalOverlay");
+    const btnNuevo = document.getElementById("btnNuevoProyecto");
+    const btnCancelar = document.getElementById("btnCancelar");
+    const form = document.getElementById("proyectoForm") as HTMLFormElement;
+    const tbody = document.getElementById("proyectosBody");
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toastMsg");
+
+    let toastTimer: ReturnType<typeof setTimeout>;
+    function showToast(msg: string) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 3200);
+    }
+    (window as any).toastDemo = showToast;
+
+    (window as any).eliminarProyecto = (btn: HTMLElement) => {
+      const row = btn.closest("tr");
+      row?.remove();
+      showToast("Proyecto eliminado de esta vista (demo)");
+    };
+
+    function openModal() {
+      overlay?.classList.add("open");
+    }
+    function closeModal() {
+      overlay?.classList.remove("open");
+      form?.reset();
+    }
+
+    btnNuevo?.addEventListener("click", openModal);
+    btnCancelar?.addEventListener("click", closeModal);
+    overlay?.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    const estadoClassMap: Record<string, string> = {
+      "Completado": "estado-completado",
+      "En ejecución": "estado-en-ejecucion",
+      "Planificado": "estado-planificado",
+    };
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nombre = (document.getElementById("nombre") as HTMLInputElement).value || "Proyecto sin nombre";
+      const categoria = (document.getElementById("categoria") as HTMLSelectElement).value;
+      const zona = (document.getElementById("zona") as HTMLInputElement).value || "Sin especificar";
+      const monto = (document.getElementById("monto") as HTMLInputElement).value;
+      const fecha = (document.getElementById("fecha") as HTMLInputElement).value;
+      const estado = (document.getElementById("estado") as HTMLSelectElement).value;
+      const imagenInput = document.getElementById("imagen") as HTMLInputElement;
+
+      const montoFmt = monto ? `Q${monto}` : "Por definir";
+      const fechaFmt = fecha
+        ? new Date(fecha + "T00:00:00").toLocaleDateString("es-GT", { year: "numeric", month: "short", day: "numeric" })
+        : "Sin fecha";
+      const imagenUrl = imagenInput.files && imagenInput.files[0] ? URL.createObjectURL(imagenInput.files[0]) : "";
+      const estadoClass = estadoClassMap[estado] || "estado-planificado";
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <div class="proyecto-cell">
+            <div class="proyecto-thumb" style="${imagenUrl ? `background-image:url(${imagenUrl})` : ""}">
+              ${imagenUrl ? "" : '<svg width="18px" height="18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1"></rect></svg>'}
+            </div>
+            <div>
+              <div class="proyecto-nombre">${nombre}</div>
+              <div class="proyecto-categoria">${categoria}</div>
+            </div>
+          </div>
+        </td>
+        <td>${zona}</td>
+        <td>${montoFmt}</td>
+        <td><span class="estado-badge ${estadoClass}">${estado}</span></td>
+        <td>${fechaFmt}</td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn" title="Editar" onclick="window.toastDemo('Edición disponible en la versión final')">
+              <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l3.5 3.5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15.5a1 1 0 0 1 1-1z"></path></svg>
+            </button>
+            <button class="icon-btn danger" title="Eliminar" onclick="window.eliminarProyecto(this)">
+              <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"></path></svg>
+            </button>
+          </div>
+        </td>
+      `;
+      tbody?.prepend(tr);
+
+      closeModal();
+      showToast("Proyecto agregado — ya aparece en el Portal de Transparencia (demo)");
+    });
+  </script>
+</AdminLayout>

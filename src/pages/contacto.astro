@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SkylineMotif from '../components/SkylineMotif.astro';
 import mockData from '../data/mockData.json';
 const { municipalidad, servicios } = mockData;
 ---
@@ -7,14 +9,23 @@ const { municipalidad, servicios } = mockData;
 <BaseLayout title="Contacto - Municipalidad de Quetzaltenango">
   <style>
     .page-header {
-      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
       color: white;
-      padding: 50px 20px;
+      padding: 56px 20px;
       text-align: center;
     }
 
     .page-header h1 {
-      font-size: 36px;
+      position: relative;
+      font-size: 34px;
+    }
+
+    .page-header p {
+      position: relative;
+      font-family: "Inter", sans-serif;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .content-section {
@@ -31,22 +42,30 @@ const { municipalidad, servicios } = mockData;
     }
 
     .contact-card {
-      background: white;
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       padding: 32px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
       transition: all 0.3s;
     }
 
     .contact-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 44, 82, 0.1);
+      border-color: var(--blue-primary);
     }
 
     .contact-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--blue-tint);
+      color: var(--blue-primary);
     }
 
     .contact-card h3 {
@@ -72,15 +91,18 @@ const { municipalidad, servicios } = mockData;
     }
 
     .map-container {
-      background: white;
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       padding: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
     .map-container h2 {
-      color: var(--blue-primary);
-      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 23px;
       margin-bottom: 20px;
     }
 
@@ -128,8 +150,9 @@ const { municipalidad, servicios } = mockData;
 
     .location-item {
       padding: 16px;
-      background: var(--gray-50);
-      border-radius: 8px;
+      background: var(--cream-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       border-left: 4px solid var(--blue-primary);
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
@@ -143,8 +166,8 @@ const { municipalidad, servicios } = mockData;
     }
 
     .location-item.active {
-      background: #eef3fc;
-      border-left-color: var(--gold, #d97706);
+      background: var(--blue-tint);
+      border-left-color: var(--gold);
     }
 
     .location-item h4 {
@@ -166,6 +189,7 @@ const { municipalidad, servicios } = mockData;
   </style>
 
   <div class="page-header">
+    <SkylineMotif opacity={0.14} />
     <h1>Contáctanos</h1>
     <p>Estamos aquí para servirte</p>
   </div>
@@ -173,7 +197,7 @@ const { municipalidad, servicios } = mockData;
   <div class="content-section">
     <div class="contact-grid">
       <div class="contact-card">
-        <div class="contact-icon">📞</div>
+        <div class="contact-icon"><Icon name="phone" size="22px" /></div>
         <h3>Teléfono</h3>
         <p>
           <a href="tel:{municipalidad.contacto.telefono}">
@@ -186,7 +210,7 @@ const { municipalidad, servicios } = mockData;
       </div>
 
       <div class="contact-card">
-        <div class="contact-icon">✉️</div>
+        <div class="contact-icon"><Icon name="mail" size="22px" /></div>
         <h3>Correo Electrónico</h3>
         <p>
           <a href="mailto:{municipalidad.contacto.email}">
@@ -199,7 +223,7 @@ const { municipalidad, servicios } = mockData;
       </div>
 
       <div class="contact-card">
-        <div class="contact-icon">💬</div>
+        <div class="contact-icon"><Icon name="whatsapp" size="22px" /></div>
         <h3>WhatsApp</h3>
         <p>
           <a href="https://wa.me/{municipalidad.contacto.whatsapp.replace('+', '')}" target="_blank">
@@ -212,7 +236,7 @@ const { municipalidad, servicios } = mockData;
       </div>
 
       <div class="contact-card">
-        <div class="contact-icon">📍</div>
+        <div class="contact-icon"><Icon name="marker" size="22px" /></div>
         <h3>Dirección</h3>
         <p>{municipalidad.contacto.direccion}</p>
         <p style="margin-top: 8px; font-size: 13px; color: var(--gray-600);">
@@ -222,7 +246,7 @@ const { municipalidad, servicios } = mockData;
     </div>
 
     <div class="map-container">
-      <h2>📍 Ubicaciones Municipales</h2>
+      <h2><Icon name="marker" size="20px" /> Ubicaciones Municipales</h2>
 
       <div id="map" role="application" aria-label="Mapa de ubicaciones municipales"></div>
 
