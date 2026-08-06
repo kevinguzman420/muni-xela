@@ -214,6 +214,63 @@
         "documento": "#"
       }
     ],
+    "proyectos": [
+      {
+        "id": 1,
+        "nombre": "Remodelación Parque Central",
+        "categoria": "Infraestructura Urbana",
+        "zona": "Zona 1",
+        "descripcion": "Restauración de jardines, bancas, iluminación ornamental y accesibilidad del Parque Central de Quetzaltenango.",
+        "monto": "Q1,200,000",
+        "fecha": "2025-11-10",
+        "estado": "Completado",
+        "imagen": "/images/parque-central-xela.webp"
+      },
+      {
+        "id": 2,
+        "nombre": "Ampliación Mercado La Democracia",
+        "categoria": "Infraestructura Urbana",
+        "zona": "Zona 3",
+        "descripcion": "Ampliación de locales, mejora de drenajes y techado del área de comidas del mercado La Democracia.",
+        "monto": "Q850,000",
+        "fecha": "2026-02-01",
+        "estado": "En ejecución",
+        "imagen": ""
+      },
+      {
+        "id": 3,
+        "nombre": "Modernización de Alumbrado Público LED",
+        "categoria": "Servicios Públicos",
+        "zona": "Varias zonas",
+        "descripcion": "Sustitución progresiva de luminarias tradicionales por tecnología LED en avenidas principales.",
+        "monto": "Q2,300,000",
+        "fecha": "2025-09-20",
+        "estado": "Completado",
+        "imagen": ""
+      },
+      {
+        "id": 4,
+        "nombre": "Aceras y Ciclovía 2a. Calle",
+        "categoria": "Movilidad",
+        "zona": "Zona 1",
+        "descripcion": "Construcción de aceras accesibles y ciclovía segregada sobre la 2a. calle del centro histórico.",
+        "monto": "Q640,000",
+        "fecha": "2026-03-15",
+        "estado": "En ejecución",
+        "imagen": ""
+      },
+      {
+        "id": 5,
+        "nombre": "Plan de Reforestación Municipal",
+        "categoria": "Medio Ambiente",
+        "zona": "Varias zonas",
+        "descripcion": "Siembra de especies nativas en cerros y áreas verdes municipales junto a vecinos organizados.",
+        "monto": "Q180,000",
+        "fecha": "2026-05-01",
+        "estado": "Planificado",
+        "imagen": ""
+      }
+    ],
     "compras": [
       {
         "id": 1,

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AlertDialog from '../components/AlertDialog.astro';
+import SkylineMotif from '../components/SkylineMotif.astro';
 import mockData from '../data/mockData.json';
 const { noticias } = mockData;
 ---
@@ -8,14 +9,23 @@ const { noticias } = mockData;
 <BaseLayout title="Noticias - Municipalidad de Quetzaltenango">
   <style>
     .page-header {
-      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
       color: white;
-      padding: 50px 20px;
+      padding: 56px 20px;
       text-align: center;
     }
 
     .page-header h1 {
-      font-size: 36px;
+      position: relative;
+      font-size: 34px;
+    }
+
+    .page-header p {
+      position: relative;
+      font-family: "Inter", sans-serif;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .content-section {
@@ -31,16 +41,17 @@ const { noticias } = mockData;
     }
 
     .news-card {
-      background: white;
-      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
       transition: all 0.3s;
     }
 
     .news-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      box-shadow: 0 12px 28px rgba(15, 44, 82, 0.12);
+      border-color: var(--blue-primary);
     }
 
     .news-image {
@@ -55,19 +66,22 @@ const { noticias } = mockData;
 
     .news-category {
       display: inline-block;
-      background: var(--blue-light);
-      color: white;
-      padding: 6px 16px;
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      padding: 5px 14px;
       border-radius: 20px;
-      font-size: 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       font-weight: 600;
       margin-bottom: 12px;
     }
 
     .news-card h3 {
-      font-size: 20px;
+      font-size: 19px;
       margin-bottom: 10px;
-      color: var(--gray-900);
+      color: var(--navy);
     }
 
     .news-date {
@@ -102,6 +116,7 @@ const { noticias } = mockData;
   </style>
 
   <div class="page-header">
+    <SkylineMotif opacity={0.14} />
     <h1>Noticias y Comunicados</h1>
     <p>Mantente informado de las últimas novedades</p>
   </div>

@@ -7,6 +7,11 @@ const { municipalidad } = mockData;
 import logo from "../assets/images/logo.webp";
 // components
 import Chatbot from "../components/Chatbot.astro";
+import Icon from "../components/Icon.astro";
+import SkylineMotif from "../components/SkylineMotif.astro";
+import "../styles/tokens.css";
+
+const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
 ---
 
 <!doctype html>
@@ -16,46 +21,18 @@ import Chatbot from "../components/Chatbot.astro";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gob.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
-      :root {
-        --blue-primary: #1e40af;
-        --blue-dark: #1e3a8a;
-        --blue-light: #3b82f6;
-        --gold: #d97706;
-        --gold-light: #fbbf24;
-        --green: #059669;
-        --gray-50: #f9fafb;
-        --gray-100: #f3f4f6;
-        --gray-200: #e5e7eb;
-        --gray-300: #d1d5db;
-        --gray-600: #4b5563;
-        --gray-700: #374151;
-        --gray-900: #111827;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: "Inter", sans-serif;
-        color: var(--gray-900);
-        line-height: 1.6;
-        background: var(--gray-50);
-      }
 
       /* HEADER */
       .top-bar {
-        background: var(--blue-dark);
+        background: var(--navy-dark);
         color: white;
-        padding: 8px 0;
+        padding: 9px 0;
         font-size: 13px;
       }
 
@@ -77,31 +54,37 @@ import Chatbot from "../components/Chatbot.astro";
       }
 
       .contact-info a {
-        color: white;
+        color: rgba(255, 255, 255, 0.9);
         text-decoration: none;
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
+      }
+
+      .contact-info a:hover {
+        color: white;
       }
 
       .social-links {
         display: flex;
-        gap: 12px;
+        gap: 14px;
       }
 
       .social-links a {
-        color: white;
+        color: rgba(255, 255, 255, 0.85);
         text-decoration: none;
-        transition: opacity 0.2s;
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
       }
 
       .social-links a:hover {
-        opacity: 0.7;
+        color: var(--gold-light);
       }
 
       .main-header {
-        background: white;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        background: var(--paper);
+        border-bottom: 1px solid var(--border);
         position: sticky;
         top: 0;
         z-index: 100;
@@ -110,7 +93,7 @@ import Chatbot from "../components/Chatbot.astro";
       .main-header .container {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 16px 20px;
+        padding: 14px 20px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -119,37 +102,31 @@ import Chatbot from "../components/Chatbot.astro";
       .logo {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         text-decoration: none;
-        color: var(--blue-primary);
+        color: var(--navy);
       }
 
-      .logo-img {
-        width: 50px;
-        height: 50px;
-        background: linear-gradient(
-          135deg,
-          var(--blue-primary),
-          var(--blue-light)
-        );
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-weight: 700;
-        font-size: 20px;
+      .logo :global(img) {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
       }
 
       .logo-text h1 {
-        font-size: 18px;
-        font-weight: 700;
+        font-size: 17px;
+        font-weight: 600;
         line-height: 1.2;
+        color: var(--navy);
       }
 
       .logo-text p {
-        font-size: 12px;
-        color: var(--gray-600);
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
       }
 
       .mobile-menu-btn {
@@ -158,13 +135,13 @@ import Chatbot from "../components/Chatbot.astro";
         border: none;
         font-size: 24px;
         cursor: pointer;
-        color: var(--blue-primary);
+        color: var(--navy);
       }
 
       nav ul {
         display: flex;
         list-style: none;
-        gap: 24px;
+        gap: 28px;
       }
 
       nav a {
@@ -180,7 +157,7 @@ import Chatbot from "../components/Chatbot.astro";
       nav a:hover,
       nav a.active {
         color: var(--blue-primary);
-        border-bottom-color: var(--blue-primary);
+        border-bottom-color: var(--gold);
       }
 
       /* MAIN CONTENT */
@@ -196,24 +173,43 @@ import Chatbot from "../components/Chatbot.astro";
 
       /* FOOTER */
       footer {
-        background: var(--gray-900);
+        position: relative;
+        background: var(--navy-dark);
         color: white;
         margin-top: 60px;
-        padding: 40px 0 20px;
+        padding: 50px 0 20px;
+        overflow: hidden;
+      }
+
+      footer .skyline-motif {
+        color: var(--gold-light);
       }
 
       .footer-content {
+        position: relative;
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 20px;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: 1.2fr 1fr 1fr;
         gap: 40px;
         margin-bottom: 30px;
       }
 
+      .footer-brand .lema {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-style: italic;
+        color: var(--gold-light);
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
       .footer-section h3 {
-        font-size: 16px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-weight: 600;
         margin-bottom: 16px;
         color: var(--gold-light);
       }
@@ -221,10 +217,12 @@ import Chatbot from "../components/Chatbot.astro";
       .footer-section p,
       .footer-section a {
         font-size: 14px;
-        color: var(--gray-300);
+        color: rgba(255, 255, 255, 0.75);
         text-decoration: none;
-        display: block;
-        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
       }
 
       .footer-section a:hover {
@@ -232,27 +230,37 @@ import Chatbot from "../components/Chatbot.astro";
       }
 
       .footer-bottom {
-        border-top: 1px solid var(--gray-700);
+        position: relative;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
         padding-top: 20px;
         text-align: center;
         font-size: 13px;
-        color: var(--gray-300);
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .footer-bottom .admin-link {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: underline;
+      }
+
+      .footer-bottom .admin-link:hover {
+        color: var(--gold-light);
       }
 
       /* WHATSAPP BUTTON */
       .whatsapp-float {
         position: fixed;
-        bottom: 80px;
+        bottom: 112px;
         right: 20px;
         background: #25d366;
         color: white;
-        width: 60px;
-        height: 60px;
+        width: 52px;
+        height: 52px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 32px;
+        font-size: 26px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         cursor: pointer;
         transition: transform 0.2s;
@@ -280,8 +288,9 @@ import Chatbot from "../components/Chatbot.astro";
           top: 100%;
           left: 0;
           right: 0;
-          background: white;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          background: var(--paper);
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 8px 16px rgba(15, 44, 82, 0.08);
         }
 
         nav.active ul {
@@ -306,10 +315,11 @@ import Chatbot from "../components/Chatbot.astro";
         }
 
         .whatsapp-float {
-          width: 50px;
-          height: 50px;
-          font-size: 24px;
-          bottom: 70px;
+          width: 46px;
+          height: 46px;
+          font-size: 22px;
+          bottom: 80px;
+          right: 16px;
         }
       }
     </style>
@@ -320,16 +330,16 @@ import Chatbot from "../components/Chatbot.astro";
       <div class="container">
         <div class="contact-info">
           <a href="tel:{municipalidad.contacto.telefono}">
-            📞 {municipalidad.contacto.telefono}
+            <Icon name="phone" size="14px" />{municipalidad.contacto.telefono}
           </a>
           <a href="mailto:{municipalidad.contacto.email}">
-            ✉️ {municipalidad.contacto.email}
+            <Icon name="mail" size="14px" />{municipalidad.contacto.email}
           </a>
         </div>
         <div class="social-links">
-          <a href={municipalidad.redes.facebook} target="_blank">Facebook</a>
-          <a href={municipalidad.redes.instagram} target="_blank">Instagram</a>
-          <a href={municipalidad.redes.youtube} target="_blank">YouTube</a>
+          <a href={municipalidad.redes.facebook} target="_blank" aria-label="Facebook"><Icon name="facebook" size="16px" /></a>
+          <a href={municipalidad.redes.instagram} target="_blank" aria-label="Instagram"><Icon name="instagram" size="16px" /></a>
+          <a href={municipalidad.redes.youtube} target="_blank" aria-label="YouTube"><Icon name="youtube" size="16px" /></a>
         </div>
       </div>
     </div>
@@ -342,11 +352,17 @@ import Chatbot from "../components/Chatbot.astro";
             src={logo}
             width="100"
             height="100"
-            alt="Logo Municipalidad de Quetzaltenango"
+            alt="Escudo de la Municipalidad de Quetzaltenango"
           />
+          <div class="logo-text">
+            <h1>{municipalidad.nombre}</h1>
+            <p>{municipalidad.lema}</p>
+          </div>
         </a>
 
-        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Abrir menú">
+          <Icon name="menu" size="24px" />
+        </button>
 
         <nav id="mainNav">
           <ul>
@@ -354,6 +370,7 @@ import Chatbot from "../components/Chatbot.astro";
             <li><a href="/tramites">Trámites</a></li>
             <li><a href="/noticias">Noticias</a></li>
             <li><a href="/transparencia">Transparencia</a></li>
+            <li><a href="/directorio">Directorio</a></li>
             <li><a href="/contacto">Contacto</a></li>
           </ul>
         </nav>
@@ -367,11 +384,13 @@ import Chatbot from "../components/Chatbot.astro";
 
     <!-- Footer -->
     <footer>
+      <SkylineMotif opacity={0.08} />
       <div class="footer-content">
-        <div class="footer-section">
-          <h3>Municipalidad de Quetzaltenango</h3>
-          <p>{municipalidad.contacto.direccion}</p>
-          <p>{municipalidad.contacto.horario}</p>
+        <div class="footer-section footer-brand">
+          <h3>{municipalidad.nombre}</h3>
+          <p class="lema">"{municipalidad.lema}" · {municipalidad.lemaKiche}</p>
+          <p><Icon name="marker" size="14px" />{municipalidad.contacto.direccion}</p>
+          <p><Icon name="clock" size="14px" />{municipalidad.contacto.horario}</p>
         </div>
         <div class="footer-section">
           <h3>Enlaces Rápidos</h3>
@@ -382,29 +401,29 @@ import Chatbot from "../components/Chatbot.astro";
         </div>
         <div class="footer-section">
           <h3>Atención Ciudadana</h3>
-          <p>Teléfono: {municipalidad.contacto.telefono}</p>
-          <p>Email: {municipalidad.contacto.email}</p>
-          <p>WhatsApp: {municipalidad.contacto.whatsapp}</p>
+          <p><Icon name="phone" size="14px" />{municipalidad.contacto.telefono}</p>
+          <p><Icon name="mail" size="14px" />{municipalidad.contacto.email}</p>
+          <p><Icon name="whatsapp" size="14px" />{municipalidad.contacto.whatsapp}</p>
         </div>
       </div>
       <div class="footer-bottom">
         <p>
           &copy; 2026 Municipalidad de Quetzaltenango. Todos los derechos
-          reservados.
+          reservados. · <a href="/admin/login" class="admin-link">Acceso administrativo</a>
         </p>
       </div>
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <!-- <a
-      href="https://wa.me/{municipalidad.contacto.whatsapp.replace('+', '')}"
+    <a
+      href={`https://wa.me/${whatsappNumber}`}
       class="whatsapp-float"
       target="_blank"
       title="Contáctanos por WhatsApp"
+      aria-label="Contáctanos por WhatsApp"
     >
-      💬
-    </a> -->
-
+      <Icon name="whatsapp" size="26px" />
+    </a>
 
     <!-- Chatbot -->
     <Chatbot />

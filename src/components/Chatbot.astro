@@ -1,11 +1,12 @@
 ---
 import mockData from "../data/mockData.json";
+import Icon from "./Icon.astro";
 const { chatbot } = mockData;
 const quickFaqs = chatbot.faqs.slice(0, 6);
 ---
 
 <button id="chatbotToggle" class="chatbot-float" title="Asistente Virtual" aria-label="Abrir asistente virtual">
-  🤖
+  <Icon name="chat" size="26px" />
 </button>
 
 <div id="chatbotPanel" class="chatbot-panel" role="dialog" aria-label="Asistente virtual" aria-hidden="true">
@@ -33,7 +34,7 @@ const quickFaqs = chatbot.faqs.slice(0, 6);
 
   <form id="chatbotForm" class="chatbot-input-row">
     <input type="text" id="chatbotInput" placeholder="Escribí tu pregunta..." autocomplete="off" aria-label="Escribí tu pregunta" />
-    <button type="submit" aria-label="Enviar mensaje">➤</button>
+    <button type="submit" aria-label="Enviar mensaje"><Icon name="send" size="15px" /></button>
   </form>
 </div>
 

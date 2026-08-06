@@ -1,0 +1,304 @@
+---
+// Login del panel administrativo — vista demo, sin autenticación real.
+import { Image } from "astro:assets";
+import logo from "../../assets/images/logo.webp";
+import Icon from "../../components/Icon.astro";
+import SkylineMotif from "../../components/SkylineMotif.astro";
+import "../../styles/tokens.css";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ingresar · Panel Administrativo</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: var(--cream);
+      }
+
+      .login-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .login-brand {
+        position: relative;
+        overflow: hidden;
+        background: var(--navy-dark);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px;
+      }
+
+      .login-brand :global(img) {
+        width: 88px;
+        height: 88px;
+        object-fit: contain;
+        margin-bottom: 28px;
+        position: relative;
+      }
+
+      .login-brand h1 {
+        position: relative;
+        font-size: 30px;
+        line-height: 1.25;
+        margin-bottom: 14px;
+        max-width: 380px;
+      }
+
+      .login-brand p {
+        position: relative;
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.75);
+        max-width: 360px;
+        line-height: 1.7;
+      }
+
+      .login-brand .lema {
+        position: relative;
+        margin-top: 32px;
+        font-family: "Source Serif 4", serif;
+        font-style: italic;
+        color: var(--gold-light);
+        font-size: 15px;
+      }
+
+      .login-form-side {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .login-card .eyebrow {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .login-card h2 {
+        font-size: 26px;
+        color: var(--navy);
+        margin-bottom: 8px;
+      }
+
+      .login-card .subtitle {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        color: var(--ink-muted);
+        margin-bottom: 32px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 7px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 6px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .form-group input:focus {
+        border-color: var(--blue-primary);
+      }
+
+      .form-error {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        background: var(--red-tint);
+        color: var(--red);
+        border: 1px solid var(--red);
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+      }
+
+      .form-error.visible {
+        display: flex;
+      }
+
+      .btn-login {
+        width: 100%;
+        background: var(--blue-primary);
+        color: white;
+        border: none;
+        padding: 13px;
+        border-radius: 6px;
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-login:hover {
+        background: var(--blue-dark);
+      }
+
+      .demo-hint {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 24px;
+        padding: 14px 16px;
+        background: var(--cream-alt);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-family: "Inter", sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        line-height: 1.6;
+      }
+
+      .demo-hint strong {
+        color: var(--ink);
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 28px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        color: var(--ink-muted);
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        color: var(--navy);
+      }
+
+      @media (max-width: 860px) {
+        .login-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .login-brand {
+          padding: 40px;
+          text-align: center;
+          align-items: center;
+        }
+
+        .login-brand h1,
+        .login-brand p {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-shell">
+      <div class="login-brand">
+        <SkylineMotif opacity={0.12} />
+        <Image src={logo} width="160" height="160" alt="Escudo Municipalidad de Quetzaltenango" />
+        <h1>Panel Administrativo de Transparencia</h1>
+        <p>
+          Acceso exclusivo para personal autorizado de la Municipalidad de
+          Quetzaltenango. Desde aquí se gestiona la información pública de
+          proyectos municipales.
+        </p>
+        <p class="lema">"Bajo la luz de la luna"</p>
+      </div>
+
+      <div class="login-form-side">
+        <div class="login-card">
+          <p class="eyebrow">Municipalidad de Quetzaltenango</p>
+          <h2>Iniciar sesión</h2>
+          <p class="subtitle">Ingresá tus credenciales para continuar.</p>
+
+          <div class="form-error" id="formError">
+            <Icon name="alert" size="16px" />
+            <span>Completá usuario y contraseña para continuar.</span>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="usuario">Usuario</label>
+              <input type="text" id="usuario" placeholder="admin" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="password">Contraseña</label>
+              <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn-login">Ingresar</button>
+          </form>
+
+          <div class="demo-hint">
+            <Icon name="checklist" size="16px" />
+            <span>
+              <strong>Vista demo:</strong> no hay autenticación real. Escribí
+              cualquier usuario y contraseña (por ejemplo <strong>admin</strong> /
+              <strong>admin123</strong>) para entrar al panel.
+            </span>
+          </div>
+
+          <a href="/" class="back-link">
+            <span style="display:inline-flex; transform: rotate(180deg);"><Icon name="arrow" size="14px" /></span>
+            Volver al sitio público
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("loginForm") as HTMLFormElement;
+      const errorBox = document.getElementById("formError");
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const usuario = (document.getElementById("usuario") as HTMLInputElement).value.trim();
+        const password = (document.getElementById("password") as HTMLInputElement).value.trim();
+
+        if (!usuario || !password) {
+          errorBox?.classList.add("visible");
+          return;
+        }
+
+        window.location.href = "/admin";
+      });
+    </script>
+  </body>
+</html>
