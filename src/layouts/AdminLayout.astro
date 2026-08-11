@@ -190,7 +190,6 @@ const navItems = [
         border: 1px solid var(--border);
         padding: 4px 10px;
         border-radius: 20px;
-        margin-left: 10px;
       }
 
       .admin-user {
@@ -260,6 +259,25 @@ const navItems = [
           padding: 16px 20px;
         }
       }
+
+      @media (max-width: 480px) {
+        .admin-content {
+          padding: 16px;
+        }
+
+        .admin-topbar {
+          padding: 14px 16px;
+        }
+
+        .admin-topbar h1 {
+          font-size: 17px;
+        }
+
+        .admin-user-name,
+        .admin-user-role {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -301,7 +319,7 @@ const navItems = [
 
       <div class="admin-main">
         <div class="admin-topbar">
-          <div style="display:flex; align-items:center;">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0;">
             <h1>{title}</h1>
             <span class="demo-badge"><Icon name="alert" size="12px" /> Vista demo</span>
           </div>

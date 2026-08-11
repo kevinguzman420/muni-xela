@@ -36,12 +36,13 @@ const { municipalidad, servicios } = mockData;
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: 30px;
       margin-bottom: 60px;
     }
 
     .contact-card {
+      min-width: 0;
       background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -143,12 +144,13 @@ const { municipalidad, servicios } = mockData;
 
     .locations-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
       gap: 16px;
       margin-top: 24px;
     }
 
     .location-item {
+      min-width: 0;
       padding: 16px;
       background: var(--cream-alt);
       border: 1px solid var(--border);

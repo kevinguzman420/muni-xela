@@ -104,9 +104,19 @@ const estadoClass = {
       margin-bottom: 26px;
     }
 
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 40px;
+    }
+
+    .table-scroll table {
+      margin-bottom: 0;
+    }
+
     .proyectos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
       gap: 24px;
       margin-bottom: 60px;
     }
@@ -141,10 +151,15 @@ const estadoClass = {
 
     .proyecto-card-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
       margin-bottom: 10px;
+    }
+
+    .proyecto-card-top h3 {
+      min-width: 0;
     }
 
     .proyecto-card h3 {
@@ -352,68 +367,72 @@ const estadoClass = {
     <!-- Presupuesto -->
     <h2 class="section-title"><Icon name="chart" size="22px" /> Presupuesto Municipal</h2>
     <p class="section-note">Resumen del presupuesto anual. El detalle línea por línea está disponible en el portal oficial.</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Año</th>
-          <th>Presupuesto Total</th>
-          <th>Ejecutado</th>
-          <th>% Ejecución</th>
-          <th>Documento</th>
-        </tr>
-      </thead>
-      <tbody>
-        {transparencia.presupuesto.map(item => (
+    <div class="table-scroll">
+      <table>
+        <thead>
           <tr>
-            <td>{item.año}</td>
-            <td>{item.total}</td>
-            <td>{item.ejecutado}</td>
-            <td>
-              <div class="progress-bar">
-                <div class="progress-fill" style={`width: ${item.porcentaje}%`}>
-                  {item.porcentaje}%
-                </div>
-              </div>
-            </td>
-            <td>
-              <button class="download-btn" onclick="alert('Documento disponible próximamente')">
-                <Icon name="document" size="14px" /> Descargar
-              </button>
-            </td>
+            <th>Año</th>
+            <th>Presupuesto Total</th>
+            <th>Ejecutado</th>
+            <th>% Ejecución</th>
+            <th>Documento</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {transparencia.presupuesto.map(item => (
+            <tr>
+              <td>{item.año}</td>
+              <td>{item.total}</td>
+              <td>{item.ejecutado}</td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress-fill" style={`width: ${item.porcentaje}%`}>
+                    {item.porcentaje}%
+                  </div>
+                </div>
+              </td>
+              <td>
+                <button class="download-btn" onclick="alert('Documento disponible próximamente')">
+                  <Icon name="document" size="14px" /> Descargar
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
 
     <!-- Compras -->
     <h2 class="section-title"><Icon name="cart" size="22px" /> Compras y Contrataciones</h2>
     <p class="section-note">Adquisiciones y contrataciones municipales recientes.</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Fecha</th>
-          <th>Descripción</th>
-          <th>Proveedor</th>
-          <th>Monto</th>
-          <th>Estado</th>
-        </tr>
-      </thead>
-      <tbody>
-        {transparencia.compras.map(compra => (
+    <div class="table-scroll">
+      <table>
+        <thead>
           <tr>
-            <td>{new Date(compra.fecha).toLocaleDateString('es-GT')}</td>
-            <td>{compra.descripcion}</td>
-            <td>{compra.proveedor}</td>
-            <td>{compra.monto}</td>
-            <td>
-              <span class={`estado-badge ${compra.estado === 'Completado' ? 'estado-completado' : 'estado-proceso'}`}>
-                {compra.estado}
-              </span>
-            </td>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th>Proveedor</th>
+            <th>Monto</th>
+            <th>Estado</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {transparencia.compras.map(compra => (
+            <tr>
+              <td>{new Date(compra.fecha).toLocaleDateString('es-GT')}</td>
+              <td>{compra.descripcion}</td>
+              <td>{compra.proveedor}</td>
+              <td>{compra.monto}</td>
+              <td>
+                <span class={`estado-badge ${compra.estado === 'Completado' ? 'estado-completado' : 'estado-proceso'}`}>
+                  {compra.estado}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
 
     <!-- Documentos Adicionales -->
     <h2 class="section-title"><Icon name="document" size="20px" /> Documentos de Transparencia</h2>

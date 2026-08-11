@@ -19,6 +19,7 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.jpg" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +28,6 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
       rel="stylesheet"
     />
     <style>
-
       /* HEADER */
       .top-bar {
         background: var(--navy-dark);
@@ -138,6 +138,23 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
         color: var(--navy);
       }
 
+      .mobile-menu-btn .icon-close {
+        display: none;
+      }
+
+      .mobile-menu-btn.open .icon-menu {
+        display: none;
+      }
+
+      .mobile-menu-btn.open .icon-close {
+        display: block;
+      }
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
       nav ul {
         display: flex;
         list-style: none;
@@ -196,6 +213,11 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
         margin-bottom: 30px;
       }
 
+      .footer-section {
+        /* Evita que las celdas del grid se estiren por contenido largo (emails, URLs) */
+        min-width: 0;
+      }
+
       .footer-brand .lema {
         font-family: "Source Serif 4", Georgia, serif;
         font-style: italic;
@@ -220,9 +242,16 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
         color: rgba(255, 255, 255, 0.75);
         text-decoration: none;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 8px;
         margin-bottom: 10px;
+        overflow-wrap: anywhere;
+      }
+
+      .footer-section p :global(svg),
+      .footer-section a :global(svg) {
+        flex-shrink: 0;
+        margin-top: 3px;
       }
 
       .footer-section a:hover {
@@ -232,19 +261,37 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
       .footer-bottom {
         position: relative;
         border-top: 1px solid rgba(255, 255, 255, 0.12);
-        padding-top: 20px;
+        padding: 24px 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
         text-align: center;
         font-size: 13px;
         color: rgba(255, 255, 255, 0.6);
       }
 
-      .footer-bottom .admin-link {
-        color: rgba(255, 255, 255, 0.6);
-        text-decoration: underline;
+      .btn-admin {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: 100%;
+        background: var(--gold-light);
+        color: var(--navy-dark);
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        font-size: 13.5px;
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        text-align: center;
+        white-space: nowrap;
+        transition: opacity 0.2s;
       }
 
-      .footer-bottom .admin-link:hover {
-        color: var(--gold-light);
+      .btn-admin:hover {
+        opacity: 0.85;
       }
 
       /* WHATSAPP BUTTON */
@@ -278,11 +325,11 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
           display: block;
         }
 
-        nav {
+        .main-nav {
           display: none;
         }
 
-        nav.active {
+        #mainNav.active {
           display: block;
           position: absolute;
           top: 100%;
@@ -293,16 +340,21 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
           box-shadow: 0 8px 16px rgba(15, 44, 82, 0.08);
         }
 
-        nav.active ul {
+        #mainNav.active ul {
           flex-direction: column;
           padding: 20px;
           gap: 0;
         }
 
-        nav.active a {
+        #mainNav.active ul a {
           padding: 12px 0;
           display: block;
           border-bottom: 1px solid var(--gray-200);
+        }
+
+        #mainNav.active .btn-admin {
+          display: flex;
+          margin: 0 20px 20px;
         }
 
         .top-bar .container {
@@ -321,6 +373,65 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
           bottom: 80px;
           right: 16px;
         }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+
+      /* Pantallas muy angostas (desde 250px) */
+      @media (max-width: 400px) {
+        .container {
+          padding: 0 14px;
+        }
+
+        .btn-admin {
+          white-space: normal;
+          font-size: 12.5px;
+        }
+
+        .logo-text h1 {
+          font-size: 14px;
+        }
+
+        .logo-text p {
+          font-size: 10px;
+        }
+
+        .logo :global(img) {
+          width: 44px;
+          height: 44px;
+        }
+
+        .main-header .container {
+          gap: 8px;
+        }
+
+        .whatsapp-float,
+        .chatbot-float {
+          width: 42px;
+          height: 42px;
+          font-size: 20px;
+        }
+
+        .footer-content {
+          padding: 0 14px;
+          gap: 24px;
+        }
+
+        .footer-bottom {
+          padding: 20px 14px 0;
+        }
+
+        .footer-section h3 {
+          font-size: 12px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+          font-size: 13px;
+        }
       }
     </style>
   </head>
@@ -337,9 +448,21 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
           </a>
         </div>
         <div class="social-links">
-          <a href={municipalidad.redes.facebook} target="_blank" aria-label="Facebook"><Icon name="facebook" size="16px" /></a>
-          <a href={municipalidad.redes.instagram} target="_blank" aria-label="Instagram"><Icon name="instagram" size="16px" /></a>
-          <a href={municipalidad.redes.youtube} target="_blank" aria-label="YouTube"><Icon name="youtube" size="16px" /></a>
+          <a
+            href={municipalidad.redes.facebook}
+            target="_blank"
+            aria-label="Facebook"><Icon name="facebook" size="16px" /></a
+          >
+          <a
+            href={municipalidad.redes.instagram}
+            target="_blank"
+            aria-label="Instagram"><Icon name="instagram" size="16px" /></a
+          >
+          <a
+            href={municipalidad.redes.youtube}
+            target="_blank"
+            aria-label="YouTube"><Icon name="youtube" size="16px" /></a
+          >
         </div>
       </div>
     </div>
@@ -360,11 +483,18 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
           </div>
         </a>
 
-        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Abrir menú">
-          <Icon name="menu" size="24px" />
+        <button
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span class="icon-menu"><Icon name="menu" size="24px" /></span>
+          <span class="icon-close"><Icon name="close" size="24px" /></span>
         </button>
 
-        <nav id="mainNav">
+        <nav id="mainNav" class="main-nav">
           <ul>
             <li><a href="/">Inicio</a></li>
             <li><a href="/tramites">Trámites</a></li>
@@ -373,6 +503,9 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
             <li><a href="/directorio">Directorio</a></li>
             <li><a href="/contacto">Contacto</a></li>
           </ul>
+          <a href="/admin/login" class="btn-admin">
+            <Icon name="building" size="16px" /> Panel administrativo (demo)
+          </a>
         </nav>
       </div>
     </header>
@@ -389,8 +522,12 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
         <div class="footer-section footer-brand">
           <h3>{municipalidad.nombre}</h3>
           <p class="lema">"{municipalidad.lema}" · {municipalidad.lemaKiche}</p>
-          <p><Icon name="marker" size="14px" />{municipalidad.contacto.direccion}</p>
-          <p><Icon name="clock" size="14px" />{municipalidad.contacto.horario}</p>
+          <p>
+            <Icon name="marker" size="14px" />{municipalidad.contacto.direccion}
+          </p>
+          <p>
+            <Icon name="clock" size="14px" />{municipalidad.contacto.horario}
+          </p>
         </div>
         <div class="footer-section">
           <h3>Enlaces Rápidos</h3>
@@ -401,16 +538,25 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
         </div>
         <div class="footer-section">
           <h3>Atención Ciudadana</h3>
-          <p><Icon name="phone" size="14px" />{municipalidad.contacto.telefono}</p>
+          <p>
+            <Icon name="phone" size="14px" />{municipalidad.contacto.telefono}
+          </p>
           <p><Icon name="mail" size="14px" />{municipalidad.contacto.email}</p>
-          <p><Icon name="whatsapp" size="14px" />{municipalidad.contacto.whatsapp}</p>
+          <p>
+            <Icon name="whatsapp" size="14px" />{
+              municipalidad.contacto.whatsapp
+            }
+          </p>
         </div>
       </div>
       <div class="footer-bottom">
         <p>
           &copy; 2026 Municipalidad de Quetzaltenango. Todos los derechos
-          reservados. · <a href="/admin/login" class="admin-link">Acceso administrativo</a>
+          reservados.
         </p>
+        <a href="/admin/login" class="btn-admin">
+          <Icon name="building" size="16px" /> Ingresar al panel administrativo (demo)
+        </a>
       </div>
     </footer>
 
@@ -429,10 +575,38 @@ const whatsappNumber = municipalidad.contacto.whatsapp.replace(/\D/g, "");
     <Chatbot />
 
     <script>
-      function toggleMenu() {
-        const nav = document.getElementById("mainNav");
-        nav?.classList.toggle("active");
+      const menuBtn = document.getElementById("mobileMenuBtn");
+      const nav = document.getElementById("mainNav");
+
+      function closeMenu() {
+        nav?.classList.remove("active");
+        menuBtn?.classList.remove("open");
+        menuBtn?.setAttribute("aria-expanded", "false");
       }
+
+      function toggleMenu() {
+        const isOpen = nav?.classList.toggle("active") ?? false;
+        menuBtn?.classList.toggle("open", isOpen);
+        menuBtn?.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      menuBtn?.addEventListener("click", toggleMenu);
+
+      // Cerrar el menú al elegir una opción o al tocar fuera de él
+      nav?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!nav?.classList.contains("active")) return;
+        const target = event.target as Node;
+        if (nav.contains(target) || menuBtn?.contains(target)) return;
+        closeMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
 
       // Set active nav link
       const currentPath = window.location.pathname;
