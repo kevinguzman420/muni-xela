@@ -212,6 +212,13 @@
         "ejecutado": "Q268,300,000",
         "porcentaje": 100,
         "documento": "#"
+      },
+      {
+        "año": 2024,
+        "total": "Q251,800,000",
+        "ejecutado": "Q251,800,000",
+        "porcentaje": 100,
+        "documento": "#"
       }
     ],
     "proyectos": [
@@ -287,6 +294,96 @@
         "monto": "Q850,000",
         "proveedor": "Constructora Los Altos",
         "estado": "En proceso"
+      },
+      {
+        "id": 3,
+        "fecha": "2026-01-08",
+        "descripcion": "Combustible para flotilla municipal (enero)",
+        "monto": "Q68,500",
+        "proveedor": "Distribuidora Xela Fuel",
+        "estado": "Completado"
+      },
+      {
+        "id": 4,
+        "fecha": "2026-01-05",
+        "descripcion": "Papelería y suministros de oficina",
+        "monto": "Q22,300",
+        "proveedor": "Papelería Central Quetzalteca",
+        "estado": "Completado"
+      },
+      {
+        "id": 5,
+        "fecha": "2025-12-20",
+        "descripcion": "Fumigación y control de plagas en mercados municipales",
+        "monto": "Q45,000",
+        "proveedor": "Fumigaciones del Altiplano",
+        "estado": "En proceso"
+      },
+      {
+        "id": 6,
+        "fecha": "2025-12-15",
+        "descripcion": "Renovación de licencias de software administrativo",
+        "monto": "Q38,900",
+        "proveedor": "SoftGT Soluciones",
+        "estado": "En proceso"
+      },
+      {
+        "id": 7,
+        "fecha": "2025-12-05",
+        "descripcion": "Materiales de construcción para ampliación Mercado La Democracia",
+        "monto": "Q310,000",
+        "proveedor": "Materiales Los Altos",
+        "estado": "Completado"
+      }
+    ],
+    "documentos": [
+      {
+        "id": 1,
+        "nombre": "Memoria de Labores 2025",
+        "categoria": "Institucional",
+        "fecha": "2026-01-10",
+        "formato": "PDF",
+        "tamaño": "3.2 MB"
+      },
+      {
+        "id": 2,
+        "nombre": "Organigrama Institucional",
+        "categoria": "Institucional",
+        "fecha": "2025-06-01",
+        "formato": "PDF",
+        "tamaño": "540 KB"
+      },
+      {
+        "id": 3,
+        "nombre": "Plan Operativo Anual (POA) 2026",
+        "categoria": "Planificación",
+        "fecha": "2025-12-18",
+        "formato": "PDF",
+        "tamaño": "1.1 MB"
+      },
+      {
+        "id": 4,
+        "nombre": "Reglamento Interno de Personal",
+        "categoria": "Normativo",
+        "fecha": "2024-03-14",
+        "formato": "PDF",
+        "tamaño": "780 KB"
+      },
+      {
+        "id": 5,
+        "nombre": "Informe de Auditoría Financiera 2025",
+        "categoria": "Financiero",
+        "fecha": "2026-01-22",
+        "formato": "PDF",
+        "tamaño": "2.4 MB"
+      },
+      {
+        "id": 6,
+        "nombre": "Actas de Sesiones del Concejo Municipal — Enero 2026",
+        "categoria": "Actas",
+        "fecha": "2026-02-01",
+        "formato": "PDF",
+        "tamaño": "960 KB"
       }
     ]
   },

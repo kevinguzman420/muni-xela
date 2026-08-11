@@ -439,18 +439,12 @@ const estadoClass = {
     <p class="section-note">Documentos institucionales de referencia rápida.</p>
     <div style="background: var(--paper); border: 1px solid var(--border); padding: 8px 32px; border-radius: 6px;">
       <ul style="list-style: none; padding: 0;">
-        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-          <strong>Memoria de Labores 2025</strong>
-          <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar PDF</button>
-        </li>
-        <li style="padding: 16px 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-          <strong>Organigrama Institucional</strong>
-          <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar PDF</button>
-        </li>
-        <li style="padding: 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-          <strong>Plan Operativo Anual (POA) 2026</strong>
-          <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar PDF</button>
-        </li>
+        {transparencia.documentos.map((doc, i) => (
+          <li style={`padding: 16px 0; ${i < transparencia.documentos.length - 1 ? 'border-bottom: 1px solid var(--gray-200);' : ''} display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;`}>
+            <strong>{doc.nombre}</strong>
+            <button class="download-btn" onclick="alert('Documento disponible próximamente')"><Icon name="document" size="14px" /> Descargar {doc.formato}</button>
+          </li>
+        ))}
       </ul>
     </div>
   </div>

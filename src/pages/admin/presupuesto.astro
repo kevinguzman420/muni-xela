@@ -1,0 +1,556 @@
+---
+// Panel administrativo — gestión del Presupuesto Municipal por año.
+// Vista demo: los cambios viven solo en memoria del navegador (no hay backend).
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import Icon from "../../components/Icon.astro";
+import mockData from "../../data/mockData.json";
+const { presupuesto } = mockData.transparencia;
+
+const actual = presupuesto[0];
+---
+
+<AdminLayout title="Presupuesto Municipal" active="presupuesto">
+  <style is:global>
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      min-width: 0;
+    }
+
+    .stat-card .stat-value {
+      font-family: "Source Serif 4", serif;
+      font-size: 28px;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    .stat-card .stat-label {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-toolbar h2 {
+      font-size: 19px;
+      color: var(--navy);
+    }
+
+    .panel-toolbar p {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-primary);
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .panel-table-wrap {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--cream-alt);
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 18px;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--gray-200);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--cream-alt);
+    }
+
+    .anio-cell {
+      font-family: "Source Serif 4", serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .progress-bar {
+      width: 100%;
+      min-width: 120px;
+      height: 20px;
+      background: var(--gray-200);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      transition: width 0.5s;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--blue-tint);
+      color: var(--blue-primary);
+      border-color: var(--blue-primary);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--red-tint);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 31, 59, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--paper);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    .modal-card h2 {
+      font-size: 21px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .modal-card .modal-subtitle {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--blue-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--cream-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy-dark);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast :global(svg) {
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-card {
+        padding: 16px 14px;
+      }
+
+      .stat-card .stat-value {
+        font-size: 20px;
+      }
+
+      .modal-card {
+        padding: 20px;
+      }
+
+      .panel-toolbar h2 {
+        font-size: 17px;
+      }
+
+      .panel-toolbar .btn-primary {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+      }
+    }
+  </style>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value">{actual.porcentaje}%</div>
+      <div class="stat-label">Ejecución {actual.año}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{actual.total}</div>
+      <div class="stat-label">Presupuesto {actual.año}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{actual.ejecutado}</div>
+      <div class="stat-label">Ejecutado {actual.año}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{presupuesto.length}</div>
+      <div class="stat-label">Años con registro</div>
+    </div>
+  </div>
+
+  <div class="panel-toolbar">
+    <div>
+      <h2>Presupuesto por Año</h2>
+      <p>Este resumen es el que ven los vecinos en la página pública de Transparencia.</p>
+    </div>
+    <button class="btn-primary" id="btnNuevoPresupuesto">
+      <Icon name="checklist" size="16px" /> Nuevo año
+    </button>
+  </div>
+
+  <div class="panel-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Año</th>
+          <th>Presupuesto Total</th>
+          <th>Ejecutado</th>
+          <th>% Ejecución</th>
+          <th>Documento</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="presupuestoBody">
+        {presupuesto.map((item) => (
+          <tr>
+            <td><span class="anio-cell">{item.año}</span></td>
+            <td>{item.total}</td>
+            <td>{item.ejecutado}</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style={`width: ${item.porcentaje}%`}>
+                  {item.porcentaje}%
+                </div>
+              </div>
+            </td>
+            <td>
+              <button class="icon-btn" title="Ver documento" onclick="window.toastDemo('Descarga disponible en la versión final')">
+                <Icon name="document" size="15px" />
+              </button>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button class="icon-btn" title="Editar" onclick="window.toastDemo('Edición disponible en la versión final')">
+                  <Icon name="document" size="15px" />
+                </button>
+                <button class="icon-btn danger" title="Eliminar" onclick="window.eliminarFila(this)">
+                  <Icon name="close" size="15px" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal: nuevo año -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <h2>Nuevo registro de presupuesto</h2>
+      <p class="modal-subtitle">Esta información se mostrará en el Portal de Transparencia público.</p>
+
+      <form id="presupuestoForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="anio">Año</label>
+            <input type="number" id="anio" placeholder="Ej. 2027" min="2000" max="2100" required />
+          </div>
+          <div class="form-group">
+            <label for="porcentaje">% Ejecución</label>
+            <input type="number" id="porcentaje" placeholder="Ej. 20" min="0" max="100" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="total">Presupuesto Total (Q)</label>
+            <input type="text" id="total" placeholder="Ej. 300,000,000" required />
+          </div>
+          <div class="form-group">
+            <label for="ejecutado">Ejecutado (Q)</label>
+            <input type="text" id="ejecutado" placeholder="Ej. 15,000,000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="documento">Documento de respaldo (PDF)</label>
+          <input type="file" id="documento" accept="application/pdf" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelar">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast">
+    <Icon name="check" size="16px" />
+    <span id="toastMsg">Listo</span>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("modalOverlay");
+    const btnNuevo = document.getElementById("btnNuevoPresupuesto");
+    const btnCancelar = document.getElementById("btnCancelar");
+    const form = document.getElementById("presupuestoForm") as HTMLFormElement;
+    const tbody = document.getElementById("presupuestoBody");
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toastMsg");
+
+    let toastTimer: ReturnType<typeof setTimeout>;
+    function showToast(msg: string) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 3200);
+    }
+    (window as any).toastDemo = showToast;
+
+    (window as any).eliminarFila = (btn: HTMLElement) => {
+      const row = btn.closest("tr");
+      row?.remove();
+      showToast("Registro eliminado de esta vista (demo)");
+    };
+
+    function openModal() {
+      overlay?.classList.add("open");
+    }
+    function closeModal() {
+      overlay?.classList.remove("open");
+      form?.reset();
+    }
+
+    btnNuevo?.addEventListener("click", openModal);
+    btnCancelar?.addEventListener("click", closeModal);
+    overlay?.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const anio = (document.getElementById("anio") as HTMLInputElement).value || "—";
+      const porcentaje = Number((document.getElementById("porcentaje") as HTMLInputElement).value) || 0;
+      const total = (document.getElementById("total") as HTMLInputElement).value;
+      const ejecutado = (document.getElementById("ejecutado") as HTMLInputElement).value;
+
+      const totalFmt = total ? `Q${total}` : "Por definir";
+      const ejecutadoFmt = ejecutado ? `Q${ejecutado}` : "Por definir";
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="anio-cell">${anio}</span></td>
+        <td>${totalFmt}</td>
+        <td>${ejecutadoFmt}</td>
+        <td>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${porcentaje}%">${porcentaje}%</div>
+          </div>
+        </td>
+        <td>
+          <button class="icon-btn" title="Ver documento" onclick="window.toastDemo('Descarga disponible en la versión final')">
+            <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l3.5 3.5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15.5a1 1 0 0 1 1-1z"></path></svg>
+          </button>
+        </td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn" title="Editar" onclick="window.toastDemo('Edición disponible en la versión final')">
+              <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l3.5 3.5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15.5a1 1 0 0 1 1-1z"></path></svg>
+            </button>
+            <button class="icon-btn danger" title="Eliminar" onclick="window.eliminarFila(this)">
+              <svg width="15px" height="15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"></path></svg>
+            </button>
+          </div>
+        </td>
+      `;
+      tbody?.prepend(tr);
+
+      closeModal();
+      showToast("Registro agregado — ya aparece en el Portal de Transparencia (demo)");
+    });
+  </script>
+</AdminLayout>

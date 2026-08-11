@@ -14,9 +14,9 @@ const { title = "Panel Administrativo", active = "proyectos" } = Astro.props;
 
 const navItems = [
   { key: "proyectos", label: "Proyectos", href: "/admin", icon: "building", enabled: true },
-  { key: "presupuesto", label: "Presupuesto", href: "#", icon: "chart", enabled: false },
-  { key: "compras", label: "Compras", href: "#", icon: "cart", enabled: false },
-  { key: "documentos", label: "Documentos", href: "#", icon: "document", enabled: false },
+  { key: "presupuesto", label: "Presupuesto", href: "/admin/presupuesto", icon: "chart", enabled: true },
+  { key: "compras", label: "Compras", href: "/admin/compras", icon: "cart", enabled: true },
+  { key: "documentos", label: "Documentos", href: "/admin/documentos", icon: "document", enabled: true },
 ] as const;
 ---
 
@@ -154,6 +154,41 @@ const navItems = [
         color: white;
       }
 
+      /* Botón hamburguesa: solo visible en pantallas angostas */
+      .admin-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--navy);
+        padding: 4px;
+        flex-shrink: 0;
+      }
+
+      .admin-menu-btn .icon-close {
+        display: none;
+      }
+
+      .admin-menu-btn.open .icon-menu {
+        display: none;
+      }
+
+      .admin-menu-btn.open .icon-close {
+        display: block;
+      }
+
+      .admin-sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 31, 59, 0.5);
+        z-index: 390;
+      }
+
+      .admin-sidebar-backdrop.visible {
+        display: block;
+      }
+
       /* MAIN */
       .admin-main {
         flex: 1;
@@ -231,23 +266,24 @@ const navItems = [
 
       @media (max-width: 860px) {
         .admin-sidebar {
-          width: 76px;
+          position: fixed;
+          top: 0;
+          left: -100%;
+          width: 250px;
+          max-width: 82vw;
+          height: 100vh;
+          transition: left 0.25s ease;
+          z-index: 400;
+          box-shadow: 8px 0 24px rgba(0, 0, 0, 0.25);
         }
 
-        .admin-brand strong,
-        .admin-brand span,
-        .admin-nav a span.label,
-        .admin-nav .soon,
-        .admin-sidebar-footer a span.label {
-          display: none;
+        .admin-sidebar.open {
+          left: 0;
         }
 
-        .admin-brand {
-          justify-content: center;
-        }
-
-        .admin-nav a,
-        .admin-sidebar-footer a {
+        .admin-menu-btn {
+          display: flex;
+          align-items: center;
           justify-content: center;
         }
 
@@ -282,7 +318,7 @@ const navItems = [
   </head>
   <body>
     <div class="admin-shell">
-      <aside class="admin-sidebar">
+      <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-brand">
           <Image src={logo} width="80" height="80" alt="Escudo Municipalidad de Quetzaltenango" />
           <div>
@@ -317,9 +353,21 @@ const navItems = [
         </div>
       </aside>
 
+      <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+
       <div class="admin-main">
         <div class="admin-topbar">
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0;">
+            <button
+              id="adminMenuBtn"
+              class="admin-menu-btn"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="adminSidebar"
+            >
+              <span class="icon-menu"><Icon name="menu" size="22px" /></span>
+              <span class="icon-close"><Icon name="close" size="22px" /></span>
+            </button>
             <h1>{title}</h1>
             <span class="demo-badge"><Icon name="alert" size="12px" /> Vista demo</span>
           </div>
@@ -337,5 +385,36 @@ const navItems = [
         </div>
       </div>
     </div>
+
+    <script>
+      const sidebar = document.getElementById("adminSidebar");
+      const menuBtn = document.getElementById("adminMenuBtn");
+      const backdrop = document.getElementById("adminSidebarBackdrop");
+
+      function closeSidebar() {
+        sidebar?.classList.remove("open");
+        backdrop?.classList.remove("visible");
+        menuBtn?.classList.remove("open");
+        menuBtn?.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleSidebar() {
+        const isOpen = sidebar?.classList.toggle("open") ?? false;
+        backdrop?.classList.toggle("visible", isOpen);
+        menuBtn?.classList.toggle("open", isOpen);
+        menuBtn?.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      menuBtn?.addEventListener("click", toggleSidebar);
+      backdrop?.addEventListener("click", closeSidebar);
+
+      sidebar?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeSidebar);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeSidebar();
+      });
+    </script>
   </body>
 </html>
